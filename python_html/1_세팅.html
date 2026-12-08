@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Python 01. 파이썬 설치 및 VS Code 개발환경 구축</title><style>
+        :root {
+            --primary: #1e293b;
+            --secondary: #2563eb; /* Blue */
+            --accent: #e11d48; /* Rose */
+            --success: #059669; /* Emerald */
+            --warning: #d97706; /* Amber */
+            --info: #0284c7; /* Light Blue */
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            background-color: var(--bg-color);
+            color: #334155;
+            line-height: 1.7;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* 👑 헤더 스타일 */
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .header h1 { margin: 0 0 15px 0; font-size: 2.3rem; color: #f8fafc; }
+        .header p { font-size: 1.15rem; color: #bfdbfe; margin: 0; }
+
+        /* 섹션 공통 스타일 */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 15px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        /* SQL 코드 박스 */
+        .sql-box {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.05rem;
+            margin: 15px 0;
+            line-height: 1.5;
+            overflow-x: auto;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .keyword { color: #f472b6; font-weight: bold; } /* Pink */
+        .string { color: #a7f3d0; } /* Light Green */
+        .comment { color: #94a3b8; font-style: italic; }
+
+        /* 비교 테이블 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            background: white;
+            margin-top: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        th, td { border: 1px solid var(--border); padding: 15px; text-align: left; line-height: 1.6; }
+        th { background-color: #f1f5f9; color: var(--primary); text-align: center; }
+        .center { text-align: center; }
+
+        /* 2단 그리드 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .item-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--info);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .item-card h3 { margin-top: 0; color: var(--info); font-size: 1.2rem; border-bottom: 1px dashed #bae6fd; padding-bottom: 10px; }
+
+        /* 기출 함정 박스 */
+        .alert-box {
+            background: #fef2f2;
+            border-left: 5px solid var(--accent);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+        .alert-box h4 { margin: 0 0 10px 0; color: var(--accent); display: flex; align-items: center; }
+        
+        .success-box {
+            background: #f0fdf4;
+            border-left: 5px solid var(--success);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+        .success-box h4 { margin: 0 0 10px 0; color: var(--success); display: flex; align-items: center; }
+
+        .highlight { background: linear-gradient(180deg, rgba(255,255,255,0) 60%, #fef08a 40%); font-weight: bold; color: var(--primary); }
+
+        /* 1초 암기 박스 */
+        .memorize-box {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            margin-top: 40px;
+        }
+        
+        .memorize-box h2 { border: none; justify-content: center; color: #facc15; padding-bottom: 0; margin-bottom: 15px; }
+    
+*{box-sizing:border-box} a{color:var(--secondary);overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere} .steps{padding-left:25px}.steps li{padding:8px 0}.mock{border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;max-width:530px;margin:20px auto;background:#f8fafc}.mockbar{background:#1e293b;color:white;padding:10px 18px;font-size:.9rem}.mockbody{padding:24px}.checkline{background:#fef08a;padding:12px;font-weight:bold}.search{border:1px solid #94a3b8;background:white;padding:10px;border-radius:5px}.install{display:inline-block;background:#2563eb;color:white;padding:5px 20px;border-radius:4px}.flow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.flow span{background:#eff6ff;border:1px solid #bfdbfe;padding:15px;text-align:center;border-radius:8px;flex:1;min-width:110px}kbd{background:#f1f5f9;border:1px solid #cbd5e1;padding:2px 6px;border-radius:4px}summary{cursor:pointer;color:#2563eb;font-weight:bold}.checks label{display:block;padding:5px}.table-wrap{overflow-x:auto}@media(max-width:600px){body{padding:15px 10px}.section-card,.header{padding:22px}.header h1{font-size:1.65rem}.grid-2{grid-template-columns:1fr}h2{font-size:1.3rem}}@media print{body{padding:0;background:white}.section-card{box-shadow:none;margin-bottom:15px}.header,.memorize-box,.sql-box{print-color-adjust:exact;-webkit-print-color-adjust:exact}h2,h3{break-after:avoid}}
+</style></head><body><div class="container">
+<div class="header"><h1>🐍 Python 01. 파이썬 설치 및 VS Code 개발환경 구축</h1><p>프로그래밍의 첫걸음!<br>파이썬 설치부터 첫 번째 프로그램 실행까지 차근차근 따라 해 보세요.</p></div>
+<div class="section-card"><h2>1. 파이썬과 VS Code란?</h2><p>파이썬(Python)은 사람이 이해하기 쉬운 문법으로 프로그램을 만들 수 있는 프로그래밍 언어입니다. 웹 개발, 데이터 분석, 인공지능, 업무 자동화 등에 사용됩니다.</p>
+<div class="grid-2"><div class="item-card"><h3>① Python (파이썬)</h3><p>우리가 작성한 파이썬 코드를 읽고 실행하는 프로그램(인터프리터)이 필요합니다.</p><p>예: 화면에 글자를 출력하거나 숫자를 계산합니다.</p></div><div class="item-card"><h3>② VS Code (Visual Studio Code)</h3><p>코드를 작성하고 관리하는 편집기입니다. 확장 프로그램을 설치하면 파이썬 실행과 오류 확인도 편리해집니다.</p></div></div>
+<div class="success-box"><h4>💡 쉽게 이해하기</h4><p>VS Code가 요리법을 작성하는 공책이라면, Python 인터프리터는 그 요리법을 읽고 실제로 요리하는 요리사입니다. VS Code만 설치해서는 파이썬 코드를 실행할 수 없습니다.</p></div>
+<div class="flow"><span>VS Code<br>코드 작성</span><b>→</b><span>Python<br>코드 실행</span><b>→</b><span>터미널<br>결과 확인</span></div></div>
+<div class="section-card"><h2>2. Python 설치하기 (Windows)</h2><ol class="steps"><li><strong>공식 홈페이지 접속</strong><p><a href="https://www.python.org/downloads/" target="_blank" rel="noopener">https://www.python.org/downloads/</a>에 접속합니다.</p></li><li><strong>Python 3 설치 파일 다운로드</strong><p>Windows용 Python 3 정식 버전을 다운로드합니다. 특별한 수업 지정 버전이 없다면 최신 안정 버전을 사용합니다. 기존 방식의 Windows installer를 선택하면 아래 단계대로 진행할 수 있습니다.</p></li><li><strong>설치 파일 실행</strong><p>기존 설치 프로그램의 첫 화면에서 아래 항목을 체크한 후 Install Now를 클릭합니다.</p><div class="mock"><div class="mockbar">Python Setup · 예시 화면</div><div class="mockbody"><strong>Install Python 3</strong><p>Install Now</p><p>Customize installation</p><div class="checkline">☑ Add python.exe to PATH</div></div></div><div class="alert-box"><h4>🚨 반드시 확인하세요!</h4><p><span class="highlight">Add python.exe to PATH</span>는 터미널에서 python 명령어를 사용할 수 있도록 경로를 등록하는 옵션입니다. 설치 프로그램 종류에 따라 화면이 다를 수 있습니다. Python Install Manager를 사용하는 경우에는 해당 설치 안내에 따라 설치한 후 다음 단계에서 명령어를 확인하세요.</p></div></li><li><strong>설치 확인</strong><p>설치 완료 후 새로운 명령 프롬프트(cmd)를 열고 다음 명령어를 입력합니다.</p><pre class="sql-box">python --version</pre><p>실행 결과 예시 (버전 숫자는 설치한 버전에 따라 다릅니다.)</p><pre class="sql-box">Python 3.14.0</pre><p>python 명령어가 동작하지 않는다면 Windows에서 <code>py --version</code>도 확인해 보세요.</p></li></ol></div>
+<div class="section-card"><h2>3. VS Code 설치하기</h2><ol class="steps"><li><strong>공식 홈페이지 접속</strong><p><a href="https://code.visualstudio.com/" target="_blank" rel="noopener">https://code.visualstudio.com/</a>에서 Windows용 설치 파일을 다운로드합니다.</p></li><li><strong>설치 진행</strong><p>사용권 계약에 동의하고 기본 설치 경로를 유지한 채 진행합니다. 추가 작업 화면에 Add to PATH 옵션이 있다면 체크합니다. 폴더 우클릭 메뉴에 Code로 열기를 추가하는 옵션은 편의를 위한 선택 사항입니다.</p></li><li><strong>VS Code 실행</strong><p>설치가 완료되면 Visual Studio Code를 실행합니다.</p></li></ol></div>
+<div class="section-card"><h2>4. 파이썬 확장 프로그램 설치하기</h2><p>확장 프로그램은 VS Code에 새로운 기능을 추가하는 도구입니다.</p><ol class="steps"><li>왼쪽 Extensions(확장) 아이콘을 클릭합니다. 단축키는 <kbd>Ctrl + Shift + X</kbd>입니다.</li><li>검색창에 <strong>Python</strong>을 입력합니다.</li><li>제작자가 <strong>Microsoft</strong>인 Python 확장 프로그램을 선택하고 Install을 클릭합니다.</li></ol><div class="mock"><div class="mockbar">EXTENSIONS · 예시 화면</div><div class="mockbody"><div class="search">Python</div><p><strong>🐍 Python</strong><br>Microsoft · ms-python.python</p><span class="install">Install</span></div></div><table><tr><th>확장 프로그램</th><th>역할</th></tr><tr><td>Python</td><td>파이썬 실행, 인터프리터 선택 등 기본 개발 기능</td></tr><tr><td>Pylance</td><td>자동 완성, 코드 분석 등 작성 보조 기능</td></tr><tr><td>Python Debugger</td><td>코드를 한 줄씩 실행하며 오류 원인을 찾는 기능</td></tr></table><p>관련 확장 프로그램은 함께 설치될 수 있습니다. 이번 강의에서는 Python 확장 프로그램을 중심으로 진행합니다.</p></div>
+<div class="section-card"><h2>5. 실습 폴더 및 파이썬 파일 만들기</h2><ol class="steps"><li>원하는 위치에 <code>python-study</code> 폴더를 만듭니다.</li><li>VS Code에서 File → Open Folder를 선택하여 해당 폴더를 엽니다. 직접 만든 폴더라면 신뢰 여부를 확인하고 진행합니다.</li><li>왼쪽 Explorer(탐색기)에서 새 파일 버튼을 눌러 <code>hello.py</code> 파일을 만듭니다.</li></ol><pre class="sql-box">python-study/
+└── hello.py</pre><div class="success-box"><h4>💡 .py란?</h4><p>파이썬 소스 코드 파일의 확장자입니다. hello.py.txt가 되지 않도록 주의하세요.</p></div></div>
+<div class="section-card"><h2>6. Python 인터프리터 선택하기</h2><p>인터프리터란 파이썬 코드를 읽고 실행하는 프로그램입니다. 여러 버전이 설치되어 있을 때 VS Code에서 사용할 버전을 지정해야 합니다.</p><ol class="steps"><li><kbd>Ctrl + Shift + P</kbd>를 눌러 명령 팔레트를 엽니다.</li><li><code>Python: Select Interpreter</code>를 검색하여 선택합니다.</li><li>앞에서 설치한 Python 3 인터프리터를 선택합니다.</li></ol><div class="mock"><div class="mockbar">명령 팔레트 · 예시 화면</div><div class="mockbody"><div class="search">Python: Select Interpreter</div><p>Python 3.x (설치된 인터프리터)</p></div></div><p>파이썬 파일을 열었을 때 상태 표시줄 등에서 선택한 환경을 확인할 수 있습니다.</p></div>
+<div class="section-card"><h2>7. 첫 번째 파이썬 프로그램 실행하기</h2><p>hello.py 파일에 아래 코드를 작성하고 <kbd>Ctrl + S</kbd>로 저장합니다.</p><pre class="sql-box"><span class="comment"># print는 괄호 안의 내용을 화면에 출력하는 함수입니다.
+# 따옴표 안에 글자를 작성하면 그 글자가 그대로 출력됩니다.</span>
+<span class="keyword">print</span>(<span class="string">"Hello, Python!"</span>)
+<span class="keyword">print</span>(<span class="string">"안녕하세요!"</span>)
+
+<span class="comment"># 숫자를 더한 결과도 출력할 수 있습니다.</span>
+<span class="keyword">print</span>(10 + 20)</pre><div class="grid-2"><div class="item-card"><h3>① 실행 버튼 사용</h3><p>오른쪽 위 ▶ 버튼 또는 Run Python File in Terminal을 선택합니다.</p></div><div class="item-card"><h3>② 터미널 사용</h3><p>Terminal → New Terminal을 선택한 후 실습 폴더에서 아래 명령어를 입력합니다.</p><pre class="sql-box">python hello.py</pre><p>필요하면 <code>py hello.py</code>를 사용합니다. 선택한 인터프리터와 터미널의 Python 버전이 같은지 확인하세요.</p></div></div><h3>실행 결과</h3><pre class="sql-box">Hello, Python!
+안녕하세요!
+30</pre><div class="success-box"><h4>🎉 설치 성공!</h4><p>위와 같이 출력되면 파이썬 코드를 작성하고 실행할 준비가 완료된 것입니다.</p></div></div>
+<div class="section-card"><h2>8. 자주 발생하는 오류 해결하기</h2><div class="table-wrap"><table><tr><th>오류 또는 증상</th><th>원인 및 해결 방법</th></tr><tr><td>python 명령어를 찾을 수 없습니다.</td><td>새 터미널을 열고 py --version을 확인합니다. 둘 다 실패하면 설치 여부와 PATH 설정을 확인합니다.</td></tr><tr><td>Microsoft Store가 열립니다.</td><td>Python 설치 여부와 Windows의 앱 실행 별칭 설정을 확인합니다. 설치된 Python 대신 Store 연결용 별칭이 실행되는 경우 해당 별칭을 조정합니다.</td></tr><tr><td>실행 버튼이 보이지 않습니다.</td><td>Python 확장 설치 여부와 파일 확장자 .py를 확인합니다.</td></tr><tr><td>can't open file</td><td>터미널의 현재 폴더에 hello.py가 있는지 확인합니다. Windows 터미널에서 dir 명령어로 파일 목록을 볼 수 있습니다.</td></tr><tr><td>SyntaxError</td><td>따옴표와 괄호가 제대로 닫혔는지 확인합니다.</td></tr></table></div></div>
+<div class="section-card"><h2>9. 직접 해 보는 실습</h2><p>practice.py 파일을 새로 만들고 아래 결과가 출력되도록 코드를 작성해 보세요.</p><pre class="sql-box">파이썬 공부 시작!
+저의 첫 번째 프로그램입니다.
+100</pre><details><summary>정답 코드 확인하기</summary><pre class="sql-box"><span class="comment"># 글자 두 줄과 50 + 50의 계산 결과를 출력합니다.</span>
+print("파이썬 공부 시작!")
+print("저의 첫 번째 프로그램입니다.")
+print(50 + 50)</pre></details><h3>학습 완료 체크리스트</h3><div class="checks"><label><input type="checkbox"> Python 버전을 확인했습니다.</label><label><input type="checkbox"> VS Code와 Python 확장을 설치했습니다.</label><label><input type="checkbox"> 인터프리터를 선택했습니다.</label><label><input type="checkbox"> hello.py와 practice.py를 실행했습니다.</label></div></div>
+<div class="memorize-box"><h2>🎯 오늘의 핵심 요약</h2><p>Python 설치 → VS Code 설치 → Python 확장 설치<br>→ 폴더 열기 → 인터프리터 선택 → .py 파일 실행</p><p>Python은 코드를 실행하고, VS Code는 코드를 작성하는 도구입니다.<br><strong>print()</strong>를 사용하면 실행 결과를 화면에 출력할 수 있습니다.</p><p style="color:#bfdbfe">다음 강의: Python 02. 변수와 자료형</p></div></div></body></html>

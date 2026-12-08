@@ -1,0 +1,619 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python 11. 클래스와 객체(Class &amp; Object) 완벽 이해</title><style>
+        :root {
+            --primary: #1e293b;
+            --secondary: #2563eb; /* Blue */
+            --accent: #e11d48; /* Rose */
+            --success: #059669; /* Emerald */
+            --warning: #d97706; /* Amber */
+            --info: #0284c7; /* Light Blue */
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            background-color: var(--bg-color);
+            color: #334155;
+            line-height: 1.7;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* 👑 헤더 스타일 */
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .header h1 { margin: 0 0 15px 0; font-size: 2.3rem; color: #f8fafc; }
+        .header p { font-size: 1.15rem; color: #bfdbfe; margin: 0; }
+
+        /* 섹션 공통 스타일 */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 15px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        /* SQL 코드 박스 */
+        .sql-box {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.05rem;
+            margin: 15px 0;
+            line-height: 1.5;
+            overflow-x: auto;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .keyword { color: #f472b6; font-weight: bold; } /* Pink */
+        .string { color: #a7f3d0; } /* Light Green */
+        .comment { color: #94a3b8; font-style: italic; }
+
+        /* 비교 테이블 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            background: white;
+            margin-top: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        th, td { border: 1px solid var(--border); padding: 15px; text-align: left; line-height: 1.6; }
+        th { background-color: #f1f5f9; color: var(--primary); text-align: center; }
+        .center { text-align: center; }
+
+        /* 2단 그리드 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .item-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--info);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .item-card h3 { margin-top: 0; color: var(--info); font-size: 1.2rem; border-bottom: 1px dashed #bae6fd; padding-bottom: 10px; }
+
+        /* 기출 함정 박스 */
+        .alert-box {
+            background: #fef2f2;
+            border-left: 5px solid var(--accent);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+        .alert-box h4 { margin: 0 0 10px 0; color: var(--accent); display: flex; align-items: center; }
+        
+        .success-box {
+            background: #f0fdf4;
+            border-left: 5px solid var(--success);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+        .success-box h4 { margin: 0 0 10px 0; color: var(--success); display: flex; align-items: center; }
+
+        .highlight { background: linear-gradient(180deg, rgba(255,255,255,0) 60%, #fef08a 40%); font-weight: bold; color: var(--primary); }
+
+        /* 1초 암기 박스 */
+        .memorize-box {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            margin-top: 40px;
+        }
+        
+        .memorize-box h2 { border: none; justify-content: center; color: #facc15; padding-bottom: 0; margin-bottom: 15px; }
+    
+*{box-sizing:border-box} a{color:var(--secondary);overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere} .steps{padding-left:25px}.steps li{padding:8px 0}.mock{border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;max-width:530px;margin:20px auto;background:#f8fafc}.mockbar{background:#1e293b;color:white;padding:10px 18px;font-size:.9rem}.mockbody{padding:24px}.checkline{background:#fef08a;padding:12px;font-weight:bold}.search{border:1px solid #94a3b8;background:white;padding:10px;border-radius:5px}.install{display:inline-block;background:#2563eb;color:white;padding:5px 20px;border-radius:4px}.flow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.flow span{background:#eff6ff;border:1px solid #bfdbfe;padding:15px;text-align:center;border-radius:8px;flex:1;min-width:110px}kbd{background:#f1f5f9;border:1px solid #cbd5e1;padding:2px 6px;border-radius:4px}summary{cursor:pointer;color:#2563eb;font-weight:bold}.checks label{display:block;padding:5px}.table-wrap{overflow-x:auto}@media(max-width:600px){body{padding:15px 10px}.section-card,.header{padding:22px}.header h1{font-size:1.65rem}.grid-2{grid-template-columns:1fr}h2{font-size:1.3rem}}@media print{body{padding:0;background:white}.section-card{box-shadow:none;margin-bottom:15px}.header,.memorize-box,.sql-box{print-color-adjust:exact;-webkit-print-color-adjust:exact}h2,h3{break-after:avoid}}
+ .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.toc a{color:#2563eb;text-decoration:none;padding:8px;background:#f1f5f9;border-radius:6px}.sql-box{white-space:pre;tab-size:4;margin-top:0}.code-label,.output-label{font-size:.85rem;font-weight:bold;color:#475569;margin-top:18px;display:flex;justify-content:space-between;align-items:center}.code-label button{border:1px solid #cbd5e1;background:white;border-radius:5px;padding:5px 10px;cursor:pointer}.output{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:15px;overflow:auto;color:#166534}.diagram{display:flex;align-items:center;justify-content:center;gap:20px;margin:25px 0}.diagram div{background:#eff6ff;border:2px solid #93c5fd;padding:18px 30px;border-radius:10px;text-align:center}.diagram strong{font-size:1.5rem}.exercise{margin:15px 0}.exercise summary{cursor:pointer;color:#2563eb;font-weight:bold}.check{display:block;padding:9px}.table-wrap{overflow:auto}h3{margin-top:28px} @media(max-width:600px){body{padding:15px 10px}.section-card,.header{padding:20px}.header h1{font-size:1.7rem}.diagram div{padding:12px}.sql-box{font-size:.9rem}} @media print{body{background:white;padding:0}.section-card{box-shadow:none}.code-label button{display:none}pre{white-space:pre-wrap!important}h2,h3{break-after:avoid}}
+.output{white-space:pre-wrap} .sql-box{overflow-wrap:normal} .item-card h3{margin-top:0} .toc-list{columns:2;padding-left:22px} @media(max-width:650px){.toc-list{columns:1}}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px} .toc-grid a{color:#2563eb;text-decoration:none} .section-card{scroll-margin-top:20px} @media print{details:not([open])> *:not(summary){display:block}}</style></head><body><div class="container"><header class="header"><h1>🧩 Python 11. 클래스와 객체(Class &amp; Object) 완벽 이해</h1><p>변수와 함수를 하나의 객체로!<br>설계도에서 객체지향 프로그램까지 단계별로 배우겠습니다.</p></header><section class="section-card"><h2>📚 학습 목차</h2><div class="toc-grid"><div><a href="#s1">01. 객체지향 프로그래밍이란?</a></div><div><a href="#s2">02. 클래스 정의와 객체 생성</a></div><div><a href="#s3">03. 속성과 메서드</a></div><div><a href="#s4">04. self 완벽 이해</a></div><div><a href="#s5">05. __init__과 객체 초기화</a></div><div><a href="#s6">06. 메서드에서 속성 수정 및 반환</a></div><div><a href="#s7">07. 인스턴스 변수와 클래스 변수</a></div><div><a href="#s8">08. 객체 참조와 리스트에 객체 저장</a></div><div><a href="#s9">09. 캡슐화와 접근 제어</a></div><div><a href="#s10">10. @property와 setter</a></div><div><a href="#s11">11. 상속(Inheritance)</a></div><div><a href="#s12">12. super()와 부모 초기화</a></div><div><a href="#s13">13. 오버라이딩(Overriding)</a></div><div><a href="#s14">14. 다형성과 덕 타이핑</a></div><div><a href="#s15">15. 인스턴스 메서드, 클래스 메서드, 정적 메서드</a></div><div><a href="#s16">16. 특수 메서드 __str__, __repr__, __len__</a></div><div><a href="#s17">17. 객체의 조합(Composition)</a></div><div><a href="#s18">18. 심화: 추상 클래스와 dataclass</a></div><div><a href="#s19">19. Java와 Python 비교</a></div><div><a href="#s20">20. 종합 실습 ① 학생 성적 관리</a></div><div><a href="#s21">21. 종합 실습 ② 상품 주문 관리</a></div><div><a href="#s22">22. 자주 발생하는 오류</a></div><div><a href="#s23">23. 연습 문제 14개 및 정답</a></div><div><a href="#s24">24. 학습 완료 체크리스트</a></div></div></section><section class="section-card" id="s1"><h2>01. 객체지향 프로그래밍이란?</h2><p>지금까지는 변수에 데이터를 저장하고 함수로 데이터를 처리했습니다. 객체지향 프로그래밍(OOP)은 서로 관련된 데이터와 기능을 하나의 객체로 묶는 방식입니다. 예를 들어 학생의 이름과 점수, 성적 출력 기능을 한곳에 모으면 학생이 여러 명이어도 관리하기 편합니다.</p><div class="grid-2"><div class="item-card"><h3>클래스 = 설계도</h3><p>학생이 어떤 정보를 가지고 어떤 행동을 할 수 있는지 정의합니다.</p></div><div class="item-card"><h3>객체 = 설계도로 만든 실체</h3><p>민수 학생과 지영 학생은 같은 설계도로 만들었지만 각자의 이름과 점수를 가집니다.</p></div></div><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 딕셔너리로 학생의 데이터를 묶을 수도 있습니다.
+student = {&quot;name&quot;: &quot;민수&quot;, &quot;score&quot;: 90}
+# 하지만 행동까지 함께 관리하려면 클래스를 활용할 수 있습니다.
+print(student[&quot;name&quot;], student[&quot;score&quot;])</code></pre><div class="output-label">실행 결과</div><pre class="output">민수 90</pre></section><section class="section-card" id="s2"><h2>02. 클래스 정의와 객체 생성</h2><p><code>class</code>로 설계도를 정의하고 클래스 이름 뒤에 괄호를 붙여 객체를 생성합니다. 인스턴스는 특정 클래스로부터 만들어진 객체를 가리키는 말입니다. 관례적으로 클래스 이름은 PascalCase를 사용합니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 아직 아무 기능도 없는 학생 설계도를 만듭니다.
+class Student:
+    pass
+
+# 설계도를 이용해 서로 다른 학생 객체 두 개를 만듭니다.
+a = Student()
+b = Student()
+print(type(a).__name__)
+print(a is b)</code></pre><div class="output-label">실행 결과</div><pre class="output">Student
+False</pre><p>pass는 비어 있는 코드 블록을 채우는 문장입니다. 두 객체의 자료형은 같지만 서로 다른 객체입니다.</p></section><section class="section-card" id="s3"><h2>03. 속성과 메서드</h2><p>속성(attribute)은 객체가 가진 정보이고 메서드(method)는 객체를 통해 호출하는 기능입니다. 점(.)은 객체 안의 이름에 접근한다는 뜻입니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Dog:
+    # 객체가 할 수 있는 행동을 정의합니다.
+    def bark(self):
+        print(f&quot;{self.name}: 멍멍!&quot;)
+
+# 강아지 객체를 만들고 이름이라는 속성을 저장합니다.
+dog = Dog()
+dog.name = &quot;초코&quot;
+print(dog.name)
+dog.bark()</code></pre><div class="output-label">실행 결과</div><pre class="output">초코
+초코: 멍멍!</pre><div class="alert-box"><h4>주의</h4><p>일반적인 사용자 정의 클래스는 위처럼 나중에 속성을 추가할 수 있지만, 모든 객체에서 가능한 것은 아닙니다. 필요한 속성은 보통 __init__에서 준비합니다.</p></div></section><section class="section-card" id="s4"><h2>04. self 완벽 이해</h2><p>self는 현재 메서드를 호출한 객체를 받는 첫 번째 매개변수입니다. 예약어는 아니지만 반드시 관례에 따라 self라고 작성하는 것이 좋습니다. 객체를 통해 메서드를 호출하면 파이썬이 해당 객체를 첫 인자로 전달합니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Student:
+    def introduce(self):
+        # 현재 호출한 학생의 이름을 읽습니다.
+        print(self.name)
+
+a = Student()
+a.name = &quot;민수&quot;
+b = Student()
+b.name = &quot;지영&quot;
+# 각각 다른 객체가 self로 전달됩니다.
+a.introduce()
+b.introduce()
+# 위 a.introduce()와 같은 방식의 호출입니다.
+Student.introduce(a)</code></pre><div class="output-label">실행 결과</div><pre class="output">민수
+지영
+민수</pre><div class="success-box"><h4>호출 흐름</h4><p>a.introduce() → self = a → self.name = 민수<br>b.introduce() → self = b → self.name = 지영</p></div></section><section class="section-card" id="s5"><h2>05. __init__과 객체 초기화</h2><p>객체를 만들 때 필요한 값을 자동으로 준비하는 특수 메서드입니다. 흔히 생성자라고 부르지만 엄밀히 말하면 객체 생성은 __new__가 담당하고 __init__은 이미 생성된 객체를 초기화합니다. __init__은 None 이외의 값을 반환하면 안 됩니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Student:
+    def __init__(self, name, score):
+        # 오른쪽 name은 전달받은 값입니다.
+        # 왼쪽 self.name은 객체에 보관할 속성입니다.
+        self.name = name
+        self.score = score
+
+    def introduce(self):
+        print(f&quot;{self.name}: {self.score}점&quot;)
+
+# 괄호 안의 두 값이 name과 score에 전달됩니다.
+a = Student(&quot;민수&quot;, 90)
+b = Student(&quot;지영&quot;, 85)
+a.introduce()
+b.introduce()</code></pre><div class="output-label">실행 결과</div><pre class="output">민수: 90점
+지영: 85점</pre><table><tr><th>호출 단계</th><th>self</th><th>name</th><th>score</th></tr><tr><td>Student(&quot;민수&quot;, 90)</td><td>새 학생 객체</td><td>민수</td><td>90</td></tr><tr><td>초기화 완료</td><td>a가 가리킬 객체</td><td>self.name에 저장</td><td>self.score에 저장</td></tr></table></section><section class="section-card" id="s6"><h2>06. 메서드에서 속성 수정 및 반환</h2><p>메서드는 객체의 상태를 읽거나 수정할 수 있으며, 일반 함수와 동일하게 return으로 결과를 돌려줄 수 있습니다. 상태 변경과 반환을 구분하세요.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Counter:
+    def __init__(self):
+        self.count = 0
+
+    def increase(self, amount=1):
+        # 현재 객체의 숫자를 증가시킵니다.
+        self.count += amount
+
+    def get_count(self):
+        # 현재 숫자를 호출한 곳으로 돌려줍니다.
+        return self.count
+
+counter = Counter()
+counter.increase()
+counter.increase(4)
+print(counter.get_count())</code></pre><div class="output-label">실행 결과</div><pre class="output">5</pre></section><section class="section-card" id="s7"><h2>07. 인스턴스 변수와 클래스 변수</h2><p>self.name처럼 각 객체에 저장하는 값은 인스턴스 변수입니다. 클래스 본문에 정의한 속성은 클래스 변수로, 인스턴스에서 같은 이름의 속성으로 가리지 않는 한 공유하여 읽을 수 있습니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Student:
+    school = &quot;파이썬 학교&quot;
+    count = 0
+
+    def __init__(self, name):
+        self.name = name
+        # 학생 객체가 만들어질 때마다 클래스의 개수를 늘립니다.
+        Student.count += 1
+
+a = Student(&quot;민수&quot;)
+b = Student(&quot;지영&quot;)
+print(a.name, b.name)
+print(a.school, b.school)
+print(Student.count)
+# 한 학생에게만 별도의 학교 속성을 설정합니다.
+a.school = &quot;다른 학교&quot;
+print(a.school, b.school, Student.school)</code></pre><div class="output-label">실행 결과</div><pre class="output">민수 지영
+파이썬 학교 파이썬 학교
+2
+다른 학교 파이썬 학교 파이썬 학교</pre><div class="alert-box"><h4>주의: 가변 클래스 변수</h4><p>리스트를 클래스 변수로 만들면 여러 객체가 같은 리스트를 수정할 수 있습니다. 객체마다 별도의 목록이 필요하면 __init__에서 self.items = []로 만드세요.</p></div><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Cart:
+    def __init__(self):
+        # 객체마다 새로운 리스트를 생성합니다.
+        self.items = []
+
+a = Cart()
+b = Cart()
+a.items.append(&quot;사과&quot;)
+print(a.items, b.items)</code></pre><div class="output-label">실행 결과</div><pre class="output">[&#x27;사과&#x27;] []</pre></section><section class="section-card" id="s8"><h2>08. 객체 참조와 리스트에 객체 저장</h2><p>변수는 객체를 가리킵니다. b = a는 객체를 복제하지 않습니다. 리스트에 객체를 담으면 반복문으로 여러 객체를 관리할 수 있습니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+
+a = Student(&quot;민수&quot;, 90)
+b = a
+b.score = 95
+print(a.score, a is b)
+# 여러 학생 객체를 리스트에 담습니다.
+students = [a, Student(&quot;지영&quot;, 80)]
+for student in students:
+    print(student.name, student.score)</code></pre><div class="output-label">실행 결과</div><pre class="output">95 True
+민수 95
+지영 80</pre></section><section class="section-card" id="s9"><h2>09. 캡슐화와 접근 제어</h2><p>캡슐화는 데이터와 기능을 묶고 상태가 올바르게 유지되도록 접근 방법을 설계하는 것입니다. Python에서 _name은 내부 사용을 뜻하는 관례이고, __name은 이름 맹글링이 적용됩니다. Java의 private처럼 외부 접근을 완전히 차단하는 기능은 아닙니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class BankAccount:
+    def __init__(self):
+        self.__balance = 0
+
+    def deposit(self, amount):
+        # 양수인 금액만 잔액에 더합니다.
+        if amount &gt; 0:
+            self.__balance += amount
+            return True
+        return False
+
+    def get_balance(self):
+        return self.__balance
+
+account = BankAccount()
+print(account.deposit(10000))
+print(account.deposit(-5000))
+print(account.get_balance())</code></pre><div class="output-label">실행 결과</div><pre class="output">True
+False
+10000</pre></section><section class="section-card" id="s10"><h2>10. @property와 setter</h2><p>메서드를 속성처럼 읽거나 대입할 수 있게 만드는 기능입니다. 값의 검증을 한곳에 모으기 좋습니다. setter가 없으면 일반적인 속성 대입을 허용하지 않는 읽기 전용 프로퍼티가 됩니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Student:
+    def __init__(self, score):
+        # 초기값도 setter를 통해 검증합니다.
+        self.score = score
+
+    @property
+    def score(self):
+        return self._score
+
+    @score.setter
+    def score(self, value):
+        # 점수는 0~100 사이여야 합니다.
+        if not 0 &lt;= value &lt;= 100:
+            raise ValueError(&quot;점수 범위 오류&quot;)
+        self._score = value
+
+student = Student(80)
+student.score = 95
+print(student.score)</code></pre><div class="output-label">실행 결과</div><pre class="output">95</pre><p>raise와 예외는 다음 차시에서 자세히 배웁니다. setter 내부에서 self.score에 다시 대입하면 setter가 계속 호출되므로 별도의 _score에 저장합니다.</p></section><section class="section-card" id="s11"><h2>11. 상속(Inheritance)</h2><p>공통 기능을 부모 클래스에 만들고 자식 클래스에서 재사용하는 방식입니다. 자식 클래스가 부모 클래스의 한 종류일 때 적합합니다. 예를 들어 Dog는 Animal의 한 종류입니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Animal:
+    def eat(self):
+        print(&quot;먹이를 먹습니다.&quot;)
+
+# Dog는 Animal의 기능을 물려받습니다.
+class Dog(Animal):
+    def bark(self):
+        print(&quot;멍멍&quot;)
+
+dog = Dog()
+dog.eat()
+dog.bark()
+print(isinstance(dog, Animal))</code></pre><div class="output-label">실행 결과</div><pre class="output">먹이를 먹습니다.
+멍멍
+True</pre></section><section class="section-card" id="s12"><h2>12. super()와 부모 초기화</h2><p>자식이 __init__을 직접 정의하면 부모의 __init__이 자동으로 호출되는 것은 아닙니다. super().__init__(...)로 부모 쪽 초기화 기능을 호출할 수 있습니다. 정확히는 super()가 메서드 탐색 순서(MRO)의 다음 구현을 찾습니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Student(Person):
+    def __init__(self, name, score):
+        # 부모가 이름을 저장하도록 합니다.
+        super().__init__(name)
+        # 학생에게만 필요한 점수를 저장합니다.
+        self.score = score
+
+student = Student(&quot;민수&quot;, 90)
+print(student.name, student.score)</code></pre><div class="output-label">실행 결과</div><pre class="output">민수 90</pre></section><section class="section-card" id="s13"><h2>13. 오버라이딩(Overriding)</h2><p>자식 클래스에서 부모 메서드와 같은 이름의 메서드를 정의해 동작을 바꾸는 방식입니다. super()를 활용하면 기존 동작을 유지하면서 기능을 추가할 수도 있습니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Animal:
+    def speak(self):
+        print(&quot;소리를 냅니다.&quot;)
+
+class Dog(Animal):
+    def speak(self):
+        print(&quot;멍멍&quot;)
+
+class Cat(Animal):
+    def speak(self):
+        super().speak()
+        print(&quot;야옹&quot;)
+
+Dog().speak()
+Cat().speak()</code></pre><div class="output-label">실행 결과</div><pre class="output">멍멍
+소리를 냅니다.
+야옹</pre><div class="alert-box"><h4>오버로딩과 구분</h4><p>Java처럼 같은 이름의 메서드를 매개변수 타입이나 개수만 다르게 여러 번 정의하면 Python에서는 나중 정의가 앞의 이름을 덮어씁니다. 기본 인자나 가변 인자 등을 활용합니다.</p></div></section><section class="section-card" id="s14"><h2>14. 다형성과 덕 타이핑</h2><p>같은 메서드 호출로 서로 다른 객체의 동작을 실행할 수 있습니다. Python은 상속 관계가 없더라도 필요한 메서드가 있다면 사용할 수 있습니다. 이를 덕 타이핑이라고 부릅니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Dog:
+    def speak(self):
+        return &quot;멍멍&quot;
+
+class Cat:
+    def speak(self):
+        return &quot;야옹&quot;
+
+# 객체의 구체적인 클래스와 관계없이 speak를 호출합니다.
+for animal in [Dog(), Cat()]:
+    print(animal.speak())</code></pre><div class="output-label">실행 결과</div><pre class="output">멍멍
+야옹</pre></section><section class="section-card" id="s15"><h2>15. 인스턴스 메서드, 클래스 메서드, 정적 메서드</h2><table><tr><th>종류</th><th>첫 매개변수</th><th>주요 용도</th></tr><tr><td>일반 메서드</td><td>self</td><td>객체 상태 읽기 및 수정</td></tr><tr><td>@classmethod</td><td>cls</td><td>클래스 상태 또는 대체 생성 방식</td></tr><tr><td>@staticmethod</td><td>자동 전달 없음</td><td>클래스와 관련된 독립 계산</td></tr></table><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Product:
+    tax_rate = 10
+
+    def __init__(self, price):
+        self.price = price
+
+    def total(self):
+        return self.price + self.price * self.tax_rate // 100
+
+    @classmethod
+    def from_text(cls, text):
+        # 문자열을 숫자로 바꿔 해당 클래스의 객체를 만듭니다.
+        return cls(int(text))
+
+    @staticmethod
+    def valid_price(price):
+        return price &gt;= 0
+
+product = Product.from_text(&quot;10000&quot;)
+print(product.total())
+print(Product.valid_price(-1))</code></pre><div class="output-label">실행 결과</div><pre class="output">11000
+False</pre></section><section class="section-card" id="s16"><h2>16. 특수 메서드 __str__, __repr__, __len__</h2><p>특수 메서드는 파이썬의 기본 연산과 연결됩니다. __str__은 사람이 읽기 좋은 문자열, __repr__은 개발자가 객체를 파악하기 좋은 표현, __len__은 len()에 사용할 길이를 제공합니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Cart:
+    def __init__(self, items):
+        self.items = list(items)
+
+    def __str__(self):
+        return f&quot;장바구니: {len(self.items)}개&quot;
+
+    def __repr__(self):
+        return f&quot;Cart({self.items!r})&quot;
+
+    def __len__(self):
+        return len(self.items)
+
+cart = Cart([&quot;사과&quot;, &quot;배&quot;])
+print(cart)
+print(repr(cart))
+print(len(cart))</code></pre><div class="output-label">실행 결과</div><pre class="output">장바구니: 2개
+Cart([&#x27;사과&#x27;, &#x27;배&#x27;])
+2</pre></section><section class="section-card" id="s17"><h2>17. 객체의 조합(Composition)</h2><p>상속은 ~의 한 종류(is-a), 조합은 ~을 가지고 있다(has-a)의 관계에 적합합니다. 장바구니는 상품의 한 종류가 아니라 상품을 가지고 있습니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Product:
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+class Cart:
+    def __init__(self):
+        self.products = []
+
+    def add(self, product):
+        # 상품 객체를 장바구니 안에 보관합니다.
+        self.products.append(product)
+
+    def total(self):
+        return sum(p.price for p in self.products)
+
+cart = Cart()
+cart.add(Product(&quot;사과&quot;, 2000))
+cart.add(Product(&quot;배&quot;, 3000))
+print(cart.total())</code></pre><div class="output-label">실행 결과</div><pre class="output">5000</pre></section><section class="section-card" id="s18"><h2>18. 심화: 추상 클래스와 dataclass</h2><p>추상 클래스는 자식이 구현할 기능의 규칙을 정할 때 사용합니다. dataclass는 데이터를 보관하는 클래스의 초기화 및 표현 메서드 등을 자동 생성해 줍니다. 처음 배우는 단계에서는 일반 클래스에 익숙해진 뒤 활용하세요.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side ** 2
+
+print(Square(4).area())</code></pre><div class="output-label">실행 결과</div><pre class="output">16</pre><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>from dataclasses import dataclass
+
+# 이름과 가격을 담는 클래스의 초기화 메서드를 자동 생성합니다.
+@dataclass
+class Product:
+    name: str
+    price: int
+
+print(Product(&quot;사과&quot;, 2000))</code></pre><div class="output-label">실행 결과</div><pre class="output">Product(name=&#x27;사과&#x27;, price=2000)</pre><p>타입 힌트는 일반적으로 실행 중 자동 타입 검사를 하지 않습니다.</p></section><section class="section-card" id="s19"><h2>19. Java와 Python 비교</h2><table><tr><th>항목</th><th>Java</th><th>Python</th></tr><tr><td>클래스</td><td>class Student { ... }</td><td>class Student:</td></tr><tr><td>객체 생성</td><td>new Student(&quot;민수&quot;)</td><td>Student(&quot;민수&quot;)</td></tr><tr><td>현재 객체</td><td>this</td><td>self (일반 메서드 첫 인자)</td></tr><tr><td>초기화</td><td>Student(String name)</td><td>def __init__(self, name):</td></tr><tr><td>상속</td><td>extends Person</td><td>class Student(Person):</td></tr><tr><td>부모 초기화</td><td>super(name);</td><td>super().__init__(name)</td></tr><tr><td>접근 제한</td><td>private</td><td>_ 또는 __ 이름 관례/맹글링</td></tr><tr><td>클래스 공유 속성</td><td>static 필드</td><td>클래스 본문 속성</td></tr><tr><td>정적 메서드</td><td>static</td><td>@staticmethod</td></tr><tr><td>문자열 표현</td><td>toString()</td><td>__str__()</td></tr></table><h3>같은 학생 클래스 작성하기</h3><pre class="sql-box"><code>class Student {
+    private String name;
+    Student(String name) {
+        this.name = name;
+    }
+    void introduce() {
+        System.out.println(name);
+    }
+    public static void main(String[] args) {
+        Student s = new Student(&quot;민수&quot;);
+        s.introduce();
+    }
+}</code></pre><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def introduce(self):
+        print(self.name)
+
+s = Student(&quot;민수&quot;)
+s.introduce()</code></pre><div class="output-label">실행 결과</div><pre class="output">민수</pre><p>위 Python 코드는 문법 비교를 위한 예시이며 Java의 private 접근 제어와 동일한 보안을 제공하지 않습니다.</p></section><section class="section-card" id="s20"><h2>20. 종합 실습 ① 학생 성적 관리</h2><p>학생 한 명의 정보와 합격 여부를 Student에 모으고, 여러 학생의 관리 기능을 Classroom에 분리합니다. 빈 반의 평균은 0으로 처리합니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+
+    def passed(self):
+        return self.score &gt;= 60
+
+class Classroom:
+    def __init__(self):
+        self.students = []
+
+    def add(self, student):
+        self.students.append(student)
+
+    def average(self):
+        if not self.students:
+            return 0
+        return sum(s.score for s in self.students) / len(self.students)
+
+    def report(self):
+        for s in self.students:
+            result = &quot;합격&quot; if s.passed() else &quot;불합격&quot;
+            print(f&quot;{s.name}: {s.score}점, {result}&quot;)
+        print(f&quot;평균: {self.average():.1f}점&quot;)
+
+room = Classroom()
+room.add(Student(&quot;민수&quot;, 90))
+room.add(Student(&quot;지영&quot;, 50))
+room.report()</code></pre><div class="output-label">실행 결과</div><pre class="output">민수: 90점, 합격
+지영: 50점, 불합격
+평균: 70.0점</pre></section><section class="section-card" id="s21"><h2>21. 종합 실습 ② 상품 주문 관리</h2><p>상품과 주문 항목, 주문을 분리해 보겠습니다. 상품은 단가를, 주문 항목은 수량과 소계를, 주문은 항목 목록과 총액을 관리합니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Product:
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+class OrderItem:
+    def __init__(self, product, quantity):
+        self.product = product
+        self.quantity = quantity
+
+    def subtotal(self):
+        return self.product.price * self.quantity
+
+class Order:
+    def __init__(self):
+        self.items = []
+
+    def add(self, product, quantity):
+        # 잘못된 수량은 주문에 넣지 않습니다.
+        if quantity &lt;= 0:
+            return False
+        self.items.append(OrderItem(product, quantity))
+        return True
+
+    def total(self):
+        return sum(item.subtotal() for item in self.items)
+
+    def receipt(self):
+        for item in self.items:
+            print(f&quot;{item.product.name} x {item.quantity}: {item.subtotal():,}원&quot;)
+        print(f&quot;합계: {self.total():,}원&quot;)
+
+order = Order()
+order.add(Product(&quot;티셔츠&quot;, 15000), 2)
+order.add(Product(&quot;양말&quot;, 3000), 3)
+order.receipt()</code></pre><div class="output-label">실행 결과</div><pre class="output">티셔츠 x 2: 30,000원
+양말 x 3: 9,000원
+합계: 39,000원</pre><p>학습용 예제입니다. 실제 주문 시스템은 가격 스냅샷, 재고, 결제 검증 등 추가 설계가 필요합니다.</p></section><section class="section-card" id="s22"><h2>22. 자주 발생하는 오류</h2><table><tr><th>오류/현상</th><th>원인</th><th>해결</th></tr><tr><td>TypeError</td><td>self 또는 초기화 인자 누락</td><td>메서드 정의와 호출 확인</td></tr><tr><td>AttributeError</td><td>존재하지 않는 속성</td><td>__init__ 및 속성 이름 확인</td></tr><tr><td>NameError</td><td>self 없이 속성 참조</td><td>self.name처럼 작성</td></tr><tr><td>IndentationError</td><td>클래스/메서드 들여쓰기 오류</td><td>공백 4칸씩 구분</td></tr><tr><td>RecursionError</td><td>setter 내부에서 같은 프로퍼티에 대입</td><td>별도 내부 속성 사용</td></tr><tr><td>객체끼리 목록 공유</td><td>가변 클래스 변수 사용</td><td>__init__에서 리스트 생성</td></tr></table><div class="alert-box"><h4>가장 흔한 실수</h4><p>def __init__(self, name): 안에서 name = name만 작성하면 객체에 속성이 저장되지 않습니다. self.name = name이라고 작성하세요.</p></div></section><section class="section-card" id="s23"><h2>23. 연습 문제 14개 및 정답</h2><p>각 문제를 먼저 직접 풀어 보세요. 정답은 독립적으로 실행할 수 있습니다.</p><div class="item-card exercise"><h3>1. 강아지 클래스</h3><p>이름을 받아 인사하는 Dog를 만드세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Dog:
+    def __init__(self, name):
+        self.name = name
+    def hello(self):
+        print(f&quot;{self.name}입니다.&quot;)
+Dog(&quot;초코&quot;).hello()</code></pre><div class="output-label">실행 결과</div><pre class="output">초코입니다.</pre></details></div><div class="item-card exercise"><h3>2. 직사각형</h3><p>가로와 세로를 받아 넓이를 반환하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+    def area(self):
+        return self.width * self.height
+print(Rectangle(3, 5).area())</code></pre><div class="output-label">실행 결과</div><pre class="output">15</pre></details></div><div class="item-card exercise"><h3>3. 카운터</h3><p>increase를 두 번 호출하면 2가 되도록 만드세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Counter:
+    def __init__(self):
+        self.count = 0
+    def increase(self):
+        self.count += 1
+c = Counter()
+c.increase()
+c.increase()
+print(c.count)</code></pre><div class="output-label">실행 결과</div><pre class="output">2</pre></details></div><div class="item-card exercise"><h3>4. 학생 합격 여부</h3><p>60점 이상인지 반환하는 메서드를 만드세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Student:
+    def __init__(self, score):
+        self.score = score
+    def passed(self):
+        return self.score &gt;= 60
+print(Student(70).passed())</code></pre><div class="output-label">실행 결과</div><pre class="output">True</pre></details></div><div class="item-card exercise"><h3>5. 독립된 목록</h3><p>두 장바구니의 목록이 공유되지 않도록 만드세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Cart:
+    def __init__(self):
+        self.items = []
+a = Cart()
+b = Cart()
+a.items.append(&quot;사과&quot;)
+print(a.items, b.items)</code></pre><div class="output-label">실행 결과</div><pre class="output">[&#x27;사과&#x27;] []</pre></details></div><div class="item-card exercise"><h3>6. 객체 개수</h3><p>생성한 객체의 수를 클래스 변수로 세세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class User:
+    count = 0
+    def __init__(self):
+        User.count += 1
+a = User()
+b = User()
+print(User.count)</code></pre><div class="output-label">실행 결과</div><pre class="output">2</pre></details></div><div class="item-card exercise"><h3>7. 은행 출금</h3><p>잔액보다 큰 금액 또는 0 이하의 출금을 거절하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Account:
+    def __init__(self, balance):
+        self.balance = balance
+    def withdraw(self, amount):
+        if 0 &lt; amount &lt;= self.balance:
+            self.balance -= amount
+            return True
+        return False
+a = Account(10000)
+print(a.withdraw(3000), a.balance)
+print(a.withdraw(9000), a.balance)</code></pre><div class="output-label">실행 결과</div><pre class="output">True 7000
+False 7000</pre></details></div><div class="item-card exercise"><h3>8. 상속</h3><p>Employee가 Person의 이름을 물려받고 직급을 저장하게 만드세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Person:
+    def __init__(self, name):
+        self.name = name
+class Employee(Person):
+    def __init__(self, name, role):
+        super().__init__(name)
+        self.role = role
+p = Employee(&quot;민수&quot;, &quot;대리&quot;)
+print(p.name, p.role)</code></pre><div class="output-label">실행 결과</div><pre class="output">민수 대리</pre></details></div><div class="item-card exercise"><h3>9. 오버라이딩</h3><p>Bus가 Vehicle의 move 동작을 변경하도록 만드세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Vehicle:
+    def move(self):
+        print(&quot;이동&quot;)
+class Bus(Vehicle):
+    def move(self):
+        print(&quot;버스 운행&quot;)
+Bus().move()</code></pre><div class="output-label">실행 결과</div><pre class="output">버스 운행</pre></details></div><div class="item-card exercise"><h3>10. 정적 메서드</h3><p>섭씨를 화씨로 변환하는 정적 메서드를 만드세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Temperature:
+    @staticmethod
+    def to_fahrenheit(celsius):
+        return celsius * 9 / 5 + 32
+print(Temperature.to_fahrenheit(0))</code></pre><div class="output-label">실행 결과</div><pre class="output">32.0</pre></details></div><div class="item-card exercise"><h3>11. 클래스 메서드</h3><p>문자열 "민수,20"으로 User를 생성하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class User:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+    @classmethod
+    def from_text(cls, text):
+        name, age = text.split(&quot;,&quot;)
+        return cls(name, int(age))
+u = User.from_text(&quot;민수,20&quot;)
+print(u.name, u.age)</code></pre><div class="output-label">실행 결과</div><pre class="output">민수 20</pre></details></div><div class="item-card exercise"><h3>12. 문자열 표현</h3><p>상품을 print하면 이름과 가격이 나오도록 만드세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Product:
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+    def __str__(self):
+        return f&quot;{self.name}: {self.price:,}원&quot;
+print(Product(&quot;커피&quot;, 4000))</code></pre><div class="output-label">실행 결과</div><pre class="output">커피: 4,000원</pre></details></div><div class="item-card exercise"><h3>13. 객체 정렬</h3><p>학생 객체를 점수 내림차순으로 정렬하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+students = [Student(&quot;민수&quot;, 80), Student(&quot;지영&quot;, 95)]
+for s in sorted(students, key=lambda s: s.score, reverse=True):
+    print(s.name, s.score)</code></pre><div class="output-label">실행 결과</div><pre class="output">지영 95
+민수 80</pre></details></div><div class="item-card exercise"><h3>14. 도서 대출</h3><p>이미 대출된 책은 다시 대출할 수 없도록 만드세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>class Book:
+    def __init__(self, title):
+        self.title = title
+        self.borrowed = False
+    def borrow(self):
+        if self.borrowed:
+            return False
+        self.borrowed = True
+        return True
+    def give_back(self):
+        self.borrowed = False
+book = Book(&quot;파이썬&quot;)
+print(book.borrow())
+print(book.borrow())
+book.give_back()
+print(book.borrow())</code></pre><div class="output-label">실행 결과</div><pre class="output">True
+False
+True</pre></details></div></section><section class="section-card" id="s24"><h2>24. 학습 완료 체크리스트</h2><div class="checks"><label><input type="checkbox"> 클래스와 객체의 차이를 설명할 수 있습니다.</label><label><input type="checkbox"> self와 __init__의 역할을 구분할 수 있습니다.</label><label><input type="checkbox"> 속성과 메서드를 만들 수 있습니다.</label><label><input type="checkbox"> 인스턴스 변수와 클래스 변수를 구분합니다.</label><label><input type="checkbox"> 참조와 복사를 혼동하지 않습니다.</label><label><input type="checkbox"> 상속과 super()를 활용할 수 있습니다.</label><label><input type="checkbox"> 오버라이딩과 다형성을 이해합니다.</label><label><input type="checkbox"> 세 종류의 메서드를 구분합니다.</label><label><input type="checkbox"> 캡슐화와 조합의 목적을 이해합니다.</label><label><input type="checkbox"> 리스트에 객체를 담아 관리할 수 있습니다.</label></div></section><div class="memorize-box"><h2>🎯 핵심 요약</h2><p>class = 설계도 / 객체 = 설계도로 만든 실체<br>self = 현재 객체 / __init__ = 초기화<br>상속 = 공통 기능 재사용 / 오버라이딩 = 동작 재정의<br>다음 차시: Python 12. 예외 처리</p></div></div><script>async function copyCode(b){const t=b.parentElement.nextElementSibling.innerText;try{await navigator.clipboard.writeText(t);b.textContent="복사 완료"}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();b.textContent=ok?"복사 완료":"직접 복사해 주세요"}setTimeout(()=>b.textContent="코드 복사",1500)}</script></body></html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python 03. 연산자</title><style>
+        :root {
+            --primary: #1e293b;
+            --secondary: #2563eb; /* Blue */
+            --accent: #e11d48; /* Rose */
+            --success: #059669; /* Emerald */
+            --warning: #d97706; /* Amber */
+            --info: #0284c7; /* Light Blue */
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            background-color: var(--bg-color);
+            color: #334155;
+            line-height: 1.7;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* 👑 헤더 스타일 */
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .header h1 { margin: 0 0 15px 0; font-size: 2.3rem; color: #f8fafc; }
+        .header p { font-size: 1.15rem; color: #bfdbfe; margin: 0; }
+
+        /* 섹션 공통 스타일 */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 15px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        /* SQL 코드 박스 */
+        .sql-box {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.05rem;
+            margin: 15px 0;
+            line-height: 1.5;
+            overflow-x: auto;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .keyword { color: #f472b6; font-weight: bold; } /* Pink */
+        .string { color: #a7f3d0; } /* Light Green */
+        .comment { color: #94a3b8; font-style: italic; }
+
+        /* 비교 테이블 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            background: white;
+            margin-top: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        th, td { border: 1px solid var(--border); padding: 15px; text-align: left; line-height: 1.6; }
+        th { background-color: #f1f5f9; color: var(--primary); text-align: center; }
+        .center { text-align: center; }
+
+        /* 2단 그리드 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .item-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--info);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .item-card h3 { margin-top: 0; color: var(--info); font-size: 1.2rem; border-bottom: 1px dashed #bae6fd; padding-bottom: 10px; }
+
+        /* 기출 함정 박스 */
+        .alert-box {
+            background: #fef2f2;
+            border-left: 5px solid var(--accent);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+        .alert-box h4 { margin: 0 0 10px 0; color: var(--accent); display: flex; align-items: center; }
+        
+        .success-box {
+            background: #f0fdf4;
+            border-left: 5px solid var(--success);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+        .success-box h4 { margin: 0 0 10px 0; color: var(--success); display: flex; align-items: center; }
+
+        .highlight { background: linear-gradient(180deg, rgba(255,255,255,0) 60%, #fef08a 40%); font-weight: bold; color: var(--primary); }
+
+        /* 1초 암기 박스 */
+        .memorize-box {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            margin-top: 40px;
+        }
+        
+        .memorize-box h2 { border: none; justify-content: center; color: #facc15; padding-bottom: 0; margin-bottom: 15px; }
+    
+*{box-sizing:border-box} a{color:var(--secondary);overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere} .steps{padding-left:25px}.steps li{padding:8px 0}.mock{border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;max-width:530px;margin:20px auto;background:#f8fafc}.mockbar{background:#1e293b;color:white;padding:10px 18px;font-size:.9rem}.mockbody{padding:24px}.checkline{background:#fef08a;padding:12px;font-weight:bold}.search{border:1px solid #94a3b8;background:white;padding:10px;border-radius:5px}.install{display:inline-block;background:#2563eb;color:white;padding:5px 20px;border-radius:4px}.flow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.flow span{background:#eff6ff;border:1px solid #bfdbfe;padding:15px;text-align:center;border-radius:8px;flex:1;min-width:110px}kbd{background:#f1f5f9;border:1px solid #cbd5e1;padding:2px 6px;border-radius:4px}summary{cursor:pointer;color:#2563eb;font-weight:bold}.checks label{display:block;padding:5px}.table-wrap{overflow-x:auto}@media(max-width:600px){body{padding:15px 10px}.section-card,.header{padding:22px}.header h1{font-size:1.65rem}.grid-2{grid-template-columns:1fr}h2{font-size:1.3rem}}@media print{body{padding:0;background:white}.section-card{box-shadow:none;margin-bottom:15px}.header,.memorize-box,.sql-box{print-color-adjust:exact;-webkit-print-color-adjust:exact}h2,h3{break-after:avoid}}
+ .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.toc a{color:#2563eb;text-decoration:none;padding:8px;background:#f1f5f9;border-radius:6px}.sql-box{white-space:pre;tab-size:4;margin-top:0}.code-label,.output-label{font-size:.85rem;font-weight:bold;color:#475569;margin-top:18px;display:flex;justify-content:space-between;align-items:center}.code-label button{border:1px solid #cbd5e1;background:white;border-radius:5px;padding:5px 10px;cursor:pointer}.output{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:15px;overflow:auto;color:#166534}.diagram{display:flex;align-items:center;justify-content:center;gap:20px;margin:25px 0}.diagram div{background:#eff6ff;border:2px solid #93c5fd;padding:18px 30px;border-radius:10px;text-align:center}.diagram strong{font-size:1.5rem}.exercise{margin:15px 0}.exercise summary{cursor:pointer;color:#2563eb;font-weight:bold}.check{display:block;padding:9px}.table-wrap{overflow:auto}h3{margin-top:28px} @media(max-width:600px){body{padding:15px 10px}.section-card,.header{padding:20px}.header h1{font-size:1.7rem}.diagram div{padding:12px}.sql-box{font-size:.9rem}} @media print{body{background:white;padding:0}.section-card{box-shadow:none}.code-label button{display:none}pre{white-space:pre-wrap!important}h2,h3{break-after:avoid}}</style></head><body><main class="container"><header class="header"><div>PYTHON BASIC · CHAPTER 03</div><h1>🐍 연산자 완벽 이해</h1><p>계산하고, 비교하고, 조건을 연결하는 파이썬의 기본 문법</p></header><section class="section-card"><h2>학습 목표 및 목차</h2><p>VS Code에서 03_operators.py 파일을 만들고 예제를 하나씩 실행해 보세요. 모든 Python 코드 예제는 독립적으로 실행할 수 있습니다.</p><div class="toc"><a href="#s1">01. 연산자란 무엇인가요?</a><a href="#s2">02. 산술 연산자: 기본 계산</a><a href="#s3">03. 나눗셈 / 와 // 의 차이</a><a href="#s4">04. 나머지 % : 실무에서 자주 쓰는 계산</a><a href="#s5">05. 거듭제곱 ** 와 문자열 연산</a><a href="#s6">06. 비교 연산자: 참과 거짓 판단</a><a href="#s7">07. 대입 연산자와 복합 대입</a><a href="#s8">08. 논리 연산자 and, or, not</a><a href="#s9">09. 단락 평가와 참·거짓으로 판단되는 값</a><a href="#s10">10. 연속 비교: 범위 확인</a><a href="#s11">11. 멤버십 연산자 in, not in</a><a href="#s12">12. 동일성 연산자 is, is not</a><a href="#s13">13. 연산자 우선순위</a><a href="#s14">14. 종합 실습: 쇼핑몰과 성적 처리</a><a href="#s15">15. 연습 문제와 정답</a><a href="#s16">16. 자주 발생하는 오류와 최종 점검</a></div></section><section class="section-card" id="s1"><h2>1. 연산자란 무엇인가요?</h2><p>연산자는 숫자를 계산하거나, 두 값을 비교하거나, 여러 조건을 연결하는 기호 또는 단어입니다. 연산의 대상이 되는 값을 피연산자라고 합니다.</p><div class="diagram"><div>피연산자<br><strong>10</strong></div><strong>+</strong><div>피연산자<br><strong>3</strong></div><strong>→ 13</strong></div><p>오른쪽의 계산이 먼저 끝나고 그 결과를 변수에 저장합니다. 02차시에서 배운 변수와 자료형을 이제 실제 계산에 활용합니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 10과 3을 더한 결과를 total이라는 이름에 저장합니다.
+total = 10 + 3
+# 저장된 결과를 화면에 보여 줍니다.
+print(total)</code></pre><div class="output-label">실행 결과</div><pre class="output">13</pre><div class="table-wrap"><table><tr><th>분류</th><th>대표 연산자</th><th>사용 목적</th></tr><tr><td>산술</td><td>+ - * / // % **</td><td>숫자 계산</td></tr><tr><td>비교</td><td>== != &gt; &lt; &gt;= &lt;=</td><td>참과 거짓 판단</td></tr><tr><td>대입</td><td>= += -= *=</td><td>값 저장 및 변경</td></tr><tr><td>논리</td><td>and or not</td><td>조건 연결</td></tr><tr><td>멤버십</td><td>in, not in</td><td>포함 여부</td></tr><tr><td>동일성</td><td>is, is not</td><td>같은 객체인지 확인</td></tr></table></div></section><section class="section-card" id="s2"><h2>2. 산술 연산자: 기본 계산</h2><div class="table-wrap"><table><tr><th>기호</th><th>의미</th><th>예시</th><th>결과</th></tr><tr><td>+</td><td>더하기</td><td>10 + 3</td><td>13</td></tr><tr><td>-</td><td>빼기</td><td>10 - 3</td><td>7</td></tr><tr><td>*</td><td>곱하기</td><td>10 * 3</td><td>30</td></tr><tr><td>/</td><td>나누기</td><td>10 / 3</td><td>3.3333333333333335</td></tr><tr><td>//</td><td>내림 나눗셈</td><td>10 // 3</td><td>3</td></tr><tr><td>%</td><td>나머지</td><td>10 % 3</td><td>1</td></tr><tr><td>**</td><td>거듭제곱</td><td>10 ** 3</td><td>1000</td></tr></table></div><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>a = 10
+b = 3
+# 각각의 계산 결과를 출력합니다.
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a // b)
+print(a % b)
+print(a ** b)</code></pre><div class="output-label">실행 결과</div><pre class="output">13
+7
+30
+3.3333333333333335
+3
+1
+1000</pre><div class="alert-box"><h4>주의</h4><p>곱하기는 x가 아니라 *입니다. 거듭제곱은 ^가 아니라 **입니다. ^는 비트 XOR 연산자입니다.</p></div></section><section class="section-card" id="s3"><h2>3. 나눗셈 / 와 // 의 차이</h2><p>/는 일반 나눗셈으로 정수끼리 계산해도 float 결과를 반환합니다. //는 계산 결과를 아래쪽 정수 방향으로 내립니다. 정수끼리 //를 사용하면 int, float가 포함되면 일반적으로 float 결과입니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 정확히 나누어떨어져도 /의 결과는 실수입니다.
+print(10 / 2, type(10 / 2))
+print(10 // 2, type(10 // 2))
+print(10.0 // 3)
+# -3.333...보다 작거나 같은 가장 큰 정수는 -4입니다.
+print(-10 // 3)
+# int()는 0 방향으로 소수 부분을 버립니다.
+print(int(-10 / 3))</code></pre><div class="output-label">실행 결과</div><pre class="output">5.0 &lt;class &#x27;float&#x27;&gt;
+5 &lt;class &#x27;int&#x27;&gt;
+3.0
+-4
+-3</pre><div class="table-wrap"><table><tr><th>계산</th><th>Java (int)</th><th>Python /</th><th>Python //</th></tr><tr><td>10 ÷ 3</td><td>3</td><td>3.333...</td><td>3</td></tr><tr><td>-10 ÷ 3</td><td>-3</td><td>-3.333...</td><td>-4</td></tr><tr><td>10 ÷ 2</td><td>5</td><td>5.0</td><td>5</td></tr></table></div><div class="alert-box"><h4>주의</h4><p>0으로 /, //, % 계산을 하면 ZeroDivisionError가 발생합니다.</p></div></section><section class="section-card" id="s4"><h2>4. 나머지 % : 실무에서 자주 쓰는 계산</h2><p>사탕 17개를 5개씩 나누면 3봉지를 만들고 2개가 남습니다. //는 봉지 수, %는 남은 개수를 구할 때 사용합니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>candy = 17
+# 완성된 봉지 수와 남은 사탕 수를 계산합니다.
+print(candy // 5)
+print(candy % 5)
+# 2로 나눈 나머지가 0이면 짝수입니다.
+number = 8
+print(number % 2 == 0)
+# 367초를 분과 초로 나눕니다.
+seconds = 367
+print(seconds // 60, seconds % 60)</code></pre><div class="output-label">실행 결과</div><pre class="output">3
+2
+True
+6 7</pre><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 파이썬의 정수 나눗셈과 나머지는 다음 관계를 만족합니다.
+a = -10
+b = 3
+print(a // b, a % b)
+print((a // b) * b + a % b)</code></pre><div class="output-label">실행 결과</div><pre class="output">-4 2
+-10</pre><p>Java에서 -10 % 3은 -1이지만 Python에서는 2입니다. 파이썬의 정수 나머지는 0이 아니라면 제수와 같은 부호를 갖습니다.</p></section><section class="section-card" id="s5"><h2>5. 거듭제곱 ** 와 문자열 연산</h2><p>2 ** 3은 2를 세 번 곱한 8입니다. 문자열에서는 +가 연결, *가 반복을 뜻합니다. 연산자 모양이 같아도 자료형에 따라 의미가 달라집니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>print(2 ** 3)
+print(2 ** -1)
+# 문자열 두 개를 이어 붙입니다.
+print(&quot;Python&quot; + &quot; 공부&quot;)
+# 문자열을 세 번 반복합니다.
+print(&quot;안녕 &quot; * 3)
+# 숫자를 문자열로 바꾼 뒤 연결합니다.
+print(&quot;가격: &quot; + str(5000))</code></pre><div class="output-label">실행 결과</div><pre class="output">8
+0.5
+Python 공부
+안녕 안녕 안녕 
+가격: 5000</pre><div class="success-box"><h4>Java 비교</h4><p>Java에서는 Math.pow(2, 3)을 사용하면 8.0이 반환됩니다. Python에서는 정수 2 ** 3의 결과가 정수 8입니다. Java String에는 repeat() 메서드가 있지만 문자열 * 정수 문법은 없습니다.</p></div></section><section class="section-card" id="s6"><h2>6. 비교 연산자: 참과 거짓 판단</h2><div class="table-wrap"><table><tr><th>기호</th><th>뜻</th><th>예시</th><th>결과</th></tr><tr><td>==</td><td>같다</td><td>10 == 3</td><td>False</td></tr><tr><td>!=</td><td>다르다</td><td>10 != 3</td><td>True</td></tr><tr><td>&gt;</td><td>크다</td><td>10 &gt; 3</td><td>True</td></tr><tr><td>&lt;</td><td>작다</td><td>10 &lt; 3</td><td>False</td></tr><tr><td>&gt;=</td><td>크거나 같다</td><td>10 &gt;= 10</td><td>True</td></tr><tr><td>&lt;=</td><td>작거나 같다</td><td>10 &lt;= 10</td><td>True</td></tr></table></div><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>score = 60
+# 60점 이상이면 참입니다. 60점도 포함됩니다.
+print(score &gt;= 60)
+print(score &gt; 60)
+# 숫자와 문자열은 같은 값으로 판단하지 않습니다.
+print(10 == &quot;10&quot;)
+print(&quot;apple&quot; == &quot;apple&quot;)
+print(&quot;apple&quot; == &quot;Apple&quot;)</code></pre><div class="output-label">실행 결과</div><pre class="output">True
+False
+False
+True
+False</pre><div class="success-box"><h4>= 와 == 구분</h4><p>score = 60은 값을 저장하는 문장이고 score == 60은 같은지 확인하는 표현식입니다. Java 문자열 내용 비교에는 equals()를 사용하지만 Python에서는 ==를 사용합니다.</p></div><p>문자열의 크기 비교는 사전식으로 유니코드 코드 포인트 순서를 따릅니다. 숫자와 문자열의 크기를 직접 비교하면 TypeError가 발생합니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>print(&quot;apple&quot; &lt; &quot;banana&quot;)
+print(&quot;10&quot; &lt; &quot;2&quot;)  # 첫 글자 1과 2를 비교합니다.
+print(int(&quot;10&quot;) &lt; int(&quot;2&quot;))</code></pre><div class="output-label">실행 결과</div><pre class="output">True
+True
+False</pre></section><section class="section-card" id="s7"><h2>7. 대입 연산자와 복합 대입</h2><p>복합 대입은 기존 값을 이용해 계산하고 결과를 다시 같은 변수에 저장하는 표현입니다.</p><div class="table-wrap"><table><tr><th>표현</th><th>숫자 변수에서의 의미</th></tr><tr><td>a += 3</td><td>a = a + 3</td></tr><tr><td>a -= 3</td><td>a = a - 3</td></tr><tr><td>a *= 3</td><td>a = a * 3</td></tr><tr><td>a /= 3</td><td>a = a / 3</td></tr><tr><td>a //= 3</td><td>a = a // 3</td></tr><tr><td>a %= 3</td><td>a = a % 3</td></tr><tr><td>a **= 3</td><td>a = a ** 3</td></tr></table></div><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>money = 10000
+# 3000원을 사용했으므로 잔액을 줄입니다.
+money -= 3000
+print(money)
+# 5000원을 충전합니다.
+money += 5000
+print(money)
+count = 0
+# 횟수를 한 번씩 증가시킵니다.
+count += 1
+count += 1
+print(count)</code></pre><div class="output-label">실행 결과</div><pre class="output">7000
+12000
+2</pre><div class="alert-box"><h4>Java의 ++, --</h4><p>Python에는 Java의 count++ 또는 ++count에 해당하는 증감 연산자가 없습니다. count += 1을 사용합니다. ++count는 문법상 단항 +를 두 번 적용할 뿐 값을 증가시키지 않습니다.</p></div></section><section class="section-card" id="s8"><h2>8. 논리 연산자 and, or, not</h2><p>여러 조건을 하나로 묶을 때 사용합니다. and는 모두 참, or는 하나 이상 참, not은 참과 거짓을 뒤집습니다.</p><div class="table-wrap"><table><tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th></tr><tr><td>True</td><td>True</td><td>True</td><td>True</td></tr><tr><td>True</td><td>False</td><td>False</td><td>True</td></tr><tr><td>False</td><td>True</td><td>False</td><td>True</td></tr><tr><td>False</td><td>False</td><td>False</td><td>False</td></tr></table></div><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>age = 20
+has_ticket = True
+# 나이 조건과 티켓 조건을 모두 만족해야 합니다.
+print(age &gt;= 19 and has_ticket)
+# 학생이거나 회원이면 할인을 받을 수 있습니다.
+is_student = False
+is_member = True
+print(is_student or is_member)
+# 로그인하지 않은 상태인지 확인합니다.
+is_login = False
+print(not is_login)</code></pre><div class="output-label">실행 결과</div><pre class="output">True
+True
+True</pre><div class="table-wrap"><table><tr><th>Python</th><th>Java</th><th>의미</th></tr><tr><td>and</td><td>&amp;&amp;</td><td>그리고</td></tr><tr><td>or</td><td>||</td><td>또는</td></tr><tr><td>not</td><td>!</td><td>반대</td></tr></table></div><div class="alert-box"><h4>주의</h4><p>or는 둘 다 참이어도 참입니다. &와 |는 일반적인 논리 조건 연결에 사용하는 and, or와 동작이 다릅니다.</p></div></section><section class="section-card" id="s9"><h2>9. 단락 평가와 참·거짓으로 판단되는 값</h2><p>and는 왼쪽이 거짓이면 오른쪽을 계산하지 않습니다. or는 왼쪽이 참이면 오른쪽을 계산하지 않습니다. 이를 단락 평가라고 합니다. 불필요한 계산이나 오류를 피할 수 있습니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>number = 0
+# 왼쪽이 False이므로 오른쪽 나눗셈은 실행되지 않습니다.
+print(number != 0 and 10 / number &gt; 2)
+print(True or 10 / number &gt; 2)
+# 빈 문자열과 0은 거짓으로 판단됩니다.
+print(bool(&quot;&quot;), bool(0), bool(&quot;0&quot;))
+# or는 첫 번째 참으로 판단되는 값을 반환합니다.
+name = &quot;&quot;
+print(name or &quot;손님&quot;)
+# and는 첫 거짓 값 또는 마지막 값을 반환합니다.
+print(0 and 100)
+print(5 and 100)</code></pre><div class="output-label">실행 결과</div><pre class="output">False
+True
+False False True
+손님
+0
+100</pre><div class="success-box"><h4>심화</h4><p>and와 or는 항상 bool을 반환하는 것이 아니라 실제 피연산자를 반환합니다. not은 항상 bool을 반환합니다. Java의 &&, ||는 boolean 조건을 요구합니다.</p></div></section><section class="section-card" id="s10"><h2>10. 연속 비교: 범위 확인</h2><p>파이썬에서는 수학처럼 범위를 한 번에 표현할 수 있습니다. 0 이상 100 이하라는 조건을 두 가지 방식으로 작성해 보겠습니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>score = 85
+# 두 비교 조건을 and로 연결합니다.
+print(score &gt;= 0 and score &lt;= 100)
+# 파이썬의 연속 비교 문법입니다.
+print(0 &lt;= score &lt;= 100)
+print(0 &lt;= 120 &lt;= 100)</code></pre><div class="output-label">실행 결과</div><pre class="output">True
+True
+False</pre><p>Java에서는 <code>0 &lt;= score &amp;&amp; score &lt;= 100</code>처럼 작성해야 합니다. Python의 연속 비교는 가운데 표현식을 한 번만 평가합니다.</p></section><section class="section-card" id="s11"><h2>11. 멤버십 연산자 in, not in</h2><p>어떤 값이 문자열이나 리스트 같은 데이터 모음에 들어 있는지 확인합니다. 리스트는 이후 차시에서 자세히 배웁니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>message = &quot;Hello Python&quot;
+# 문자열 안에 해당 글자들이 연속해서 들어 있는지 확인합니다.
+print(&quot;Python&quot; in message)
+print(&quot;python&quot; in message)
+print(&quot;Java&quot; not in message)
+# 여러 이름을 모아 둔 리스트입니다.
+users = [&quot;홍길동&quot;, &quot;김철수&quot;, &quot;이영희&quot;]
+print(&quot;김철수&quot; in users)
+print(&quot;박민수&quot; not in users)</code></pre><div class="output-label">실행 결과</div><pre class="output">True
+False
+True
+True
+True</pre><div class="success-box"><h4>Java 비교</h4><p>Java 문자열의 contains(), List의 contains()와 비슷한 역할을 합니다. Python의 in은 대소문자를 구분합니다.</p></div></section><section class="section-card" id="s12"><h2>12. 동일성 연산자 is, is not</h2><p>==는 값이 같은지, is는 같은 객체를 가리키는지 확인합니다. 내용이 같은 두 공책과 실제로 하나의 공책을 함께 사용하는 경우를 떠올려 보세요.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 내용은 같지만 별도로 만든 두 리스트입니다.
+a = [1, 2]
+b = [1, 2]
+# c는 a가 가리키는 바로 그 리스트를 가리킵니다.
+c = a
+print(a == b)
+print(a is b)
+print(a is c)
+# 아직 값이 없는지 확인할 때 is None을 사용합니다.
+phone = None
+print(phone is None)
+print(phone is not None)</code></pre><div class="output-label">실행 결과</div><pre class="output">True
+False
+True
+True
+False</pre><div class="alert-box"><h4>주의</h4><p>숫자와 문자열의 값 비교에는 ==를 사용하세요. 구현에 따라 일부 객체가 재사용될 수 있으므로 is로 값 비교를 하면 안 됩니다.</p></div></section><section class="section-card" id="s13"><h2>13. 연산자 우선순위</h2><p>한 줄에 연산자가 여러 개 있으면 정해진 우선순위에 따라 계산합니다. 아래는 이번 차시에서 다룬 연산자의 순서입니다(높은 순서부터).</p><div class="table-wrap"><table><tr><th>순서</th><th>연산자</th></tr><tr><td>1</td><td>괄호로 묶은 표현식</td></tr><tr><td>2</td><td>**</td></tr><tr><td>3</td><td>단항 +, -</td></tr><tr><td>4</td><td>* / // %</td></tr><tr><td>5</td><td>+ -</td></tr><tr><td>6</td><td>비교, in, is</td></tr><tr><td>7</td><td>not</td></tr><tr><td>8</td><td>and</td></tr><tr><td>9</td><td>or</td></tr></table></div><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 곱셈이 덧셈보다 먼저 계산됩니다.
+print(2 + 3 * 4)
+print((2 + 3) * 4)
+# 거듭제곱은 오른쪽부터 묶입니다.
+print(2 ** 3 ** 2)
+print((2 ** 3) ** 2)
+# 왼쪽의 단항 마이너스보다 거듭제곱이 먼저입니다.
+print(-2 ** 2)
+print((-2) ** 2)
+print(True or False and False)
+print((True or False) and False)</code></pre><div class="output-label">실행 결과</div><pre class="output">14
+20
+512
+64
+-4
+4
+True
+False</pre><div class="success-box"><h4>권장 습관</h4><p>우선순위를 모두 외우기보다는 의도가 분명하도록 괄호를 사용하세요. 대입문 =은 오른쪽 표현식의 계산이 끝난 후 값을 저장합니다.</p></div></section><section class="section-card" id="s14"><h2>14. 종합 실습: 쇼핑몰과 성적 처리</h2><h3>실습 1. 주문 금액과 배송비</h3><p>상품 가격 12000원, 수량 3개, 할인율 10%입니다. 할인 후 금액이 30000원 이상이면 무료 배송인지 확인합니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>price = 12000
+quantity = 3
+# 상품 가격에 수량을 곱합니다.
+total = price * quantity
+# 이번 예제는 정수 원 단위로 할인액을 계산합니다.
+discount = total * 10 // 100
+final_price = total - discount
+print(f&quot;상품 금액: {total}원&quot;)
+print(f&quot;할인 금액: {discount}원&quot;)
+print(f&quot;결제 금액: {final_price}원&quot;)
+print(f&quot;무료 배송: {final_price &gt;= 30000}&quot;)</code></pre><div class="output-label">실행 결과</div><pre class="output">상품 금액: 36000원
+할인 금액: 3600원
+결제 금액: 32400원
+무료 배송: True</pre><h3>실습 2. 시험 합격 여부</h3><p>평균 60점 이상이고 모든 과목이 40점 이상이면 합격입니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>java = 80
+python = 70
+database = 35
+# 세 과목의 평균을 구합니다.
+average = (java + python + database) / 3
+# 모든 조건을 만족하는지 확인합니다.
+is_pass = average &gt;= 60 and java &gt;= 40 and python &gt;= 40 and database &gt;= 40
+print(f&quot;평균: {average:.2f}&quot;)
+print(f&quot;합격 여부: {is_pass}&quot;)</code></pre><div class="output-label">실행 결과</div><pre class="output">평균: 61.67
+합격 여부: False</pre></section><section class="section-card" id="s15"><h2>15. 연습 문제와 정답</h2><p>먼저 직접 작성한 후 정답을 펼쳐 확인하세요.</p><div class="item-card exercise"><h3>문제 1. 15와 4의 합, 차, 곱을 출력하세요.</h3><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 문제에서 요구한 조건이나 계산을 표현합니다.
+print(15 + 4)
+print(15 - 4)
+print(15 * 4)</code></pre><div class="output-label">실행 결과</div><pre class="output">19
+11
+60</pre></details></div><div class="item-card exercise"><h3>문제 2. 23개를 6개씩 나눌 때 묶음 수와 나머지를 출력하세요.</h3><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 문제에서 요구한 조건이나 계산을 표현합니다.
+print(23 // 6)
+print(23 % 6)</code></pre><div class="output-label">실행 결과</div><pre class="output">3
+5</pre></details></div><div class="item-card exercise"><h3>문제 3. 7이 홀수인지 확인하세요.</h3><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 문제에서 요구한 조건이나 계산을 표현합니다.
+print(7 % 2 != 0)</code></pre><div class="output-label">실행 결과</div><pre class="output">True</pre></details></div><div class="item-card exercise"><h3>문제 4. 3의 4제곱을 계산하세요.</h3><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 문제에서 요구한 조건이나 계산을 표현합니다.
+print(3 ** 4)</code></pre><div class="output-label">실행 결과</div><pre class="output">81</pre></details></div><div class="item-card exercise"><h3>문제 5. 잔액 5000원에 2000원을 충전하고 1500원을 사용하세요.</h3><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 문제에서 요구한 조건이나 계산을 표현합니다.
+money = 5000
+money += 2000
+money -= 1500
+print(money)</code></pre><div class="output-label">실행 결과</div><pre class="output">5500</pre></details></div><div class="item-card exercise"><h3>문제 6. 나이 18세가 19세 이상인지 확인하세요.</h3><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 문제에서 요구한 조건이나 계산을 표현합니다.
+age = 18
+print(age &gt;= 19)</code></pre><div class="output-label">실행 결과</div><pre class="output">False</pre></details></div><div class="item-card exercise"><h3>문제 7. 점수 75가 0~100 범위인지 확인하세요.</h3><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 문제에서 요구한 조건이나 계산을 표현합니다.
+score = 75
+print(0 &lt;= score &lt;= 100)</code></pre><div class="output-label">실행 결과</div><pre class="output">True</pre></details></div><div class="item-card exercise"><h3>문제 8. 회원이거나 쿠폰이 있으면 할인 대상입니다. 회원은 아니고 쿠폰은 있습니다.</h3><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 문제에서 요구한 조건이나 계산을 표현합니다.
+member = False
+coupon = True
+print(member or coupon)</code></pre><div class="output-label">실행 결과</div><pre class="output">True</pre></details></div><div class="item-card exercise"><h3>문제 9. 문자열 spring boot에 boot가 있는지 확인하세요.</h3><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 문제에서 요구한 조건이나 계산을 표현합니다.
+print(&quot;boot&quot; in &quot;spring boot&quot;)</code></pre><div class="output-label">실행 결과</div><pre class="output">True</pre></details></div><div class="item-card exercise"><h3>문제 10. 전화번호가 None인지 확인하세요.</h3><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 문제에서 요구한 조건이나 계산을 표현합니다.
+phone = None
+print(phone is None)</code></pre><div class="output-label">실행 결과</div><pre class="output">True</pre></details></div><div class="item-card exercise"><h3>문제 11. 2 + 4 * 3과 (2 + 4) * 3의 결과를 비교하세요.</h3><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 문제에서 요구한 조건이나 계산을 표현합니다.
+print(2 + 4 * 3)
+print((2 + 4) * 3)</code></pre><div class="output-label">실행 결과</div><pre class="output">14
+18</pre></details></div><div class="item-card exercise"><h3>문제 12. 총 125분을 시간과 분으로 변환하세요.</h3><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 문제에서 요구한 조건이나 계산을 표현합니다.
+minutes = 125
+print(minutes // 60, minutes % 60)</code></pre><div class="output-label">실행 결과</div><pre class="output">2 5</pre></details></div><div class="item-card exercise"><h3>문제 13. 상품 8000원 4개를 구매하고 5000원 쿠폰을 사용하면 30000원 이상인지 확인하세요.</h3><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 문제에서 요구한 조건이나 계산을 표현합니다.
+total = 8000 * 4 - 5000
+print(total)
+print(total &gt;= 30000)</code></pre><div class="output-label">실행 결과</div><pre class="output">27000
+False</pre></details></div><div class="item-card exercise"><h3>문제 14. 평균 70점 이상이고 결석 3회 미만이면 통과입니다. 평균 80점, 결석 3회인 경우를 판단하세요.</h3><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 문제에서 요구한 조건이나 계산을 표현합니다.
+average = 80
+absences = 3
+print(average &gt;= 70 and absences &lt; 3)</code></pre><div class="output-label">실행 결과</div><pre class="output">False</pre></details></div></section><section class="section-card" id="s16"><h2>16. 자주 발생하는 오류와 최종 점검</h2><div class="table-wrap"><table><tr><th>잘못된 코드</th><th>원인</th><th>해결</th></tr><tr><td>10 / 0</td><td>ZeroDivisionError</td><td>분모가 0인지 확인</td></tr><tr><td>&quot;10&quot; + 3</td><td>TypeError</td><td>int(&quot;10&quot;) + 3</td></tr><tr><td>10 &gt; &quot;3&quot;</td><td>TypeError</td><td>10 &gt; int(&quot;3&quot;)</td></tr><tr><td>count++</td><td>SyntaxError</td><td>count += 1</td></tr><tr><td>2 ^ 3</td><td>거듭제곱이 아님</td><td>2 ** 3</td></tr><tr><td>true</td><td>일반적으로 NameError</td><td>True</td></tr><tr><td>a &amp;&amp; b</td><td>SyntaxError</td><td>a and b</td></tr></table></div><label class="check"><input type="checkbox"> =와 ==를 구별할 수 있습니다.</label><label class="check"><input type="checkbox"> /, //, %의 차이를 설명할 수 있습니다.</label><label class="check"><input type="checkbox"> and, or, not을 사용할 수 있습니다.</label><label class="check"><input type="checkbox"> +=로 값을 변경할 수 있습니다.</label><label class="check"><input type="checkbox"> ==와 is의 차이를 이해했습니다.</label><label class="check"><input type="checkbox"> 괄호를 사용하여 계산 순서를 조절할 수 있습니다.</label><label class="check"><input type="checkbox"> 연습 문제를 직접 실행했습니다.</label></section><div class="memorize-box"><h2>🎯 핵심 요약</h2><p>/는 일반 나눗셈, //는 내림 나눗셈, %는 나머지, **는 거듭제곱</p><p>==는 값 비교, is는 객체 동일성, =는 대입</p><p>and는 모두 참, or는 하나 이상 참, not은 반대</p><p>다음 차시: 입력과 출력 (input, print)</p></div></main><script>async function copyCode(b){const t=b.parentElement.nextElementSibling.innerText;try{await navigator.clipboard.writeText(t);b.textContent="복사 완료"}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();b.textContent=ok?"복사 완료":"직접 복사해 주세요"}setTimeout(()=>b.textContent="코드 복사",1500)}</script></body></html>

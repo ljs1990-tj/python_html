@@ -1,0 +1,472 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python 특별편. Java와 Python 대표 문법 차이 완벽 이해</title><style>
+        :root {
+            --primary: #1e293b;
+            --secondary: #2563eb; /* Blue */
+            --accent: #e11d48; /* Rose */
+            --success: #059669; /* Emerald */
+            --warning: #d97706; /* Amber */
+            --info: #0284c7; /* Light Blue */
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            background-color: var(--bg-color);
+            color: #334155;
+            line-height: 1.7;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* 👑 헤더 스타일 */
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .header h1 { margin: 0 0 15px 0; font-size: 2.3rem; color: #f8fafc; }
+        .header p { font-size: 1.15rem; color: #bfdbfe; margin: 0; }
+
+        /* 섹션 공통 스타일 */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 15px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        /* SQL 코드 박스 */
+        .sql-box {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.05rem;
+            margin: 15px 0;
+            line-height: 1.5;
+            overflow-x: auto;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .keyword { color: #f472b6; font-weight: bold; } /* Pink */
+        .string { color: #a7f3d0; } /* Light Green */
+        .comment { color: #94a3b8; font-style: italic; }
+
+        /* 비교 테이블 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            background: white;
+            margin-top: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        th, td { border: 1px solid var(--border); padding: 15px; text-align: left; line-height: 1.6; }
+        th { background-color: #f1f5f9; color: var(--primary); text-align: center; }
+        .center { text-align: center; }
+
+        /* 2단 그리드 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .item-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--info);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .item-card h3 { margin-top: 0; color: var(--info); font-size: 1.2rem; border-bottom: 1px dashed #bae6fd; padding-bottom: 10px; }
+
+        /* 기출 함정 박스 */
+        .alert-box {
+            background: #fef2f2;
+            border-left: 5px solid var(--accent);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+        .alert-box h4 { margin: 0 0 10px 0; color: var(--accent); display: flex; align-items: center; }
+        
+        .success-box {
+            background: #f0fdf4;
+            border-left: 5px solid var(--success);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+        .success-box h4 { margin: 0 0 10px 0; color: var(--success); display: flex; align-items: center; }
+
+        .highlight { background: linear-gradient(180deg, rgba(255,255,255,0) 60%, #fef08a 40%); font-weight: bold; color: var(--primary); }
+
+        /* 1초 암기 박스 */
+        .memorize-box {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            margin-top: 40px;
+        }
+        
+        .memorize-box h2 { border: none; justify-content: center; color: #facc15; padding-bottom: 0; margin-bottom: 15px; }
+    
+*{box-sizing:border-box} a{color:var(--secondary);overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere} .steps{padding-left:25px}.steps li{padding:8px 0}.mock{border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;max-width:530px;margin:20px auto;background:#f8fafc}.mockbar{background:#1e293b;color:white;padding:10px 18px;font-size:.9rem}.mockbody{padding:24px}.checkline{background:#fef08a;padding:12px;font-weight:bold}.search{border:1px solid #94a3b8;background:white;padding:10px;border-radius:5px}.install{display:inline-block;background:#2563eb;color:white;padding:5px 20px;border-radius:4px}.flow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.flow span{background:#eff6ff;border:1px solid #bfdbfe;padding:15px;text-align:center;border-radius:8px;flex:1;min-width:110px}kbd{background:#f1f5f9;border:1px solid #cbd5e1;padding:2px 6px;border-radius:4px}summary{cursor:pointer;color:#2563eb;font-weight:bold}.checks label{display:block;padding:5px}.table-wrap{overflow-x:auto}@media(max-width:600px){body{padding:15px 10px}.section-card,.header{padding:22px}.header h1{font-size:1.65rem}.grid-2{grid-template-columns:1fr}h2{font-size:1.3rem}}@media print{body{padding:0;background:white}.section-card{box-shadow:none;margin-bottom:15px}.header,.memorize-box,.sql-box{print-color-adjust:exact;-webkit-print-color-adjust:exact}h2,h3{break-after:avoid}}
+ .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.toc a{color:#2563eb;text-decoration:none;padding:8px;background:#f1f5f9;border-radius:6px}.sql-box{white-space:pre;tab-size:4;margin-top:0}.code-label,.output-label{font-size:.85rem;font-weight:bold;color:#475569;margin-top:18px;display:flex;justify-content:space-between;align-items:center}.code-label button{border:1px solid #cbd5e1;background:white;border-radius:5px;padding:5px 10px;cursor:pointer}.output{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:15px;overflow:auto;color:#166534}.diagram{display:flex;align-items:center;justify-content:center;gap:20px;margin:25px 0}.diagram div{background:#eff6ff;border:2px solid #93c5fd;padding:18px 30px;border-radius:10px;text-align:center}.diagram strong{font-size:1.5rem}.exercise{margin:15px 0}.exercise summary{cursor:pointer;color:#2563eb;font-weight:bold}.check{display:block;padding:9px}.table-wrap{overflow:auto}h3{margin-top:28px} @media(max-width:600px){body{padding:15px 10px}.section-card,.header{padding:20px}.header h1{font-size:1.7rem}.diagram div{padding:12px}.sql-box{font-size:.9rem}} @media print{body{background:white;padding:0}.section-card{box-shadow:none}.code-label button{display:none}pre{white-space:pre-wrap!important}h2,h3{break-after:avoid}}
+.output{white-space:pre-wrap} .sql-box{overflow-wrap:normal} .item-card h3{margin-top:0} .toc-list{columns:2;padding-left:22px} @media(max-width:650px){.toc-list{columns:1}}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px} .toc-grid a{color:#2563eb;text-decoration:none} .section-card{scroll-margin-top:20px} @media print{details:not([open])> *:not(summary){display:block}}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.compare>div{min-width:0}.compare .sql-box{font-size:.89rem;min-height:90px}.java{border-left-color:#d97706}.lang{font-weight:bold;color:#92400e}.py{color:#1d4ed8}.exercise{border:1px solid #e2e8f0;padding:16px;border-radius:10px} @media(max-width:720px){.compare{grid-template-columns:1fr}} @media print{.compare{display:block}}</style></head><body><div class="container"><header class="header"><h1>☕ Java vs 🐍 Python</h1><p>특별편 · 대표 문법 차이 완벽 이해<br>Java를 배운 학생을 위한 Python 문법 비교 교재</p></header><section class="section-card"><h2>📚 학습 목차</h2><div class="toc-grid"><div><a href="#s1">01. 두 언어의 기본 구조와 실행 방법</a></div><div><a href="#s2">02. 변수 선언과 자료형</a></div><div><a href="#s3">03. 형 변환과 입력·출력</a></div><div><a href="#s4">04. 산술 연산과 증감 연산</a></div><div><a href="#s5">05. 비교 연산과 논리 연산</a></div><div><a href="#s6">06. 조건문과 들여쓰기</a></div><div><a href="#s7">07. for 반복문과 range()</a></div><div><a href="#s8">08. while, break, continue</a></div><div><a href="#s9">09. 문자열 처리</a></div><div><a href="#s10">10. 배열, ArrayList와 리스트</a></div><div><a href="#s11">11. HashMap과 딕셔너리</a></div><div><a href="#s12">12. HashSet과 집합, 튜플</a></div><div><a href="#s13">13. 함수와 메서드, return</a></div><div><a href="#s14">14. 가변 인자, 람다와 컴프리헨션</a></div><div><a href="#s15">15. 클래스, 객체, this와 self</a></div><div><a href="#s16">16. 상속, 오버라이딩, 접근 제어</a></div><div><a href="#s17">17. 참조, 복사, 값 비교</a></div><div><a href="#s18">18. 예외 처리 미리보기</a></div><div><a href="#s19">19. 종합 실습: 학생 성적 처리</a></div><div><a href="#s20">20. 연습 문제 12개 및 정답</a></div><div><a href="#s21">21. 핵심 문법 한눈에 보기</a></div><div><a href="#s22">22. 학습 완료 체크리스트</a></div></div></section><section class="section-card" id="s1"><h2>01. 두 언어의 기본 구조와 실행 방법</h2><p>Java를 이미 배웠다면 변수, 조건문, 반복문, 함수, 객체라는 개념은 그대로 활용할 수 있습니다. 달라지는 것은 표현 방법과 일부 실행 규칙입니다. 이 교재는 Java 21의 일반적인 클래스 기반 문법과 Python 3을 기준으로 합니다.</p><p>Java 예제는 별도 안내가 없으면 Main 클래스의 main 메서드 내부에 넣는 코드 조각입니다. import는 클래스 위에 작성합니다. 메서드 정의는 main 밖의 클래스 내부에 작성합니다. Python 예제는 각각 독립된 .py 파일에서 실행할 수 있습니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>public class Main {
+    public static void main(String[] args) {
+        // 화면에 문장을 출력합니다.
+        System.out.println(&quot;Hello&quot;);
+    }
+}</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code># 클래스나 main 함수 없이 바로 실행합니다.
+print(&quot;Hello&quot;)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">Hello</pre><div class="table-wrap"><table><thead><tr><th>구분</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>실행</td><td>javac Main.java → java Main</td><td>python main.py (또는 py main.py)</td></tr><tr><td>문장 끝</td><td>보통 세미콜론 ;</td><td>줄바꿈 (세미콜론은 선택적으로 가능)</td></tr><tr><td>코드 블록</td><td>중괄호 { }</td><td>콜론 : 과 들여쓰기</td></tr><tr><td>주석</td><td>// 또는 /* ... */</td><td>#</td></tr><tr><td>이름 관례</td><td>camelCase</td><td>snake_case</td></tr></tbody></table></div><div class="success-box"><h4>💡 핵심 이해</h4><p>Python도 내부적으로 바이트코드를 사용합니다. Java는 컴파일 언어, Python은 인터프리터 언어라고만 단순하게 구분하면 실제 실행 구조를 놓칠 수 있습니다.</p></div></section><section class="section-card" id="s2"><h2>02. 변수 선언과 자료형</h2><p>Java는 변수에 어떤 타입의 값을 담을 수 있는지 선언할 때 결정합니다. Python은 이름을 객체에 연결하며, 객체 자체에 자료형이 있습니다. 같은 이름을 다른 타입의 객체에 다시 연결할 수도 있습니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>int age = 20;
+double height = 175.5;
+String name = &quot;민수&quot;;
+boolean passed = true;
+System.out.println(age);</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code># 값에 따라 객체의 자료형이 정해집니다.
+age = 20
+height = 175.5
+name = &quot;민수&quot;
+passed = True
+print(age)
+print(type(age).__name__)
+# 같은 변수 이름에 문자열을 다시 연결합니다.
+age = &quot;스무 살&quot;
+print(type(age).__name__)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">20
+int
+str</pre><div class="table-wrap"><table><thead><tr><th>구분</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>정수</td><td>int, long</td><td>int</td></tr><tr><td>실수</td><td>float, double</td><td>float</td></tr><tr><td>문자 하나</td><td>char</td><td>길이 1인 str</td></tr><tr><td>문자열</td><td>String</td><td>str</td></tr><tr><td>논리값</td><td>boolean: true / false</td><td>bool: True / False</td></tr><tr><td>값 없음</td><td>null (참조 타입)</td><td>None</td></tr></tbody></table></div><div class="alert-box"><h4>⚠️ 주의사항</h4><p>Java의 var도 컴파일 시 타입이 결정됩니다. Python의 int는 메모리가 허용하는 범위에서 큰 정수를 다룰 수 있지만 Java int는 32비트입니다. Python의 타입 힌트는 기본적으로 실행 중 타입을 강제하지 않습니다.</p></div></section><section class="section-card" id="s3"><h2>03. 형 변환과 입력·출력</h2><p>Java는 Scanner의 메서드를 선택하여 입력을 읽습니다. Python의 input()은 항상 문자열을 반환하므로 계산하려면 직접 변환해야 합니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>// import java.util.Scanner; 는 클래스 위에 작성
+Scanner sc = new Scanner(System.in);
+int age = sc.nextInt();
+System.out.println(&quot;내년: &quot; + (age + 1));</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code># 입력받은 문자열을 정수로 바꿉니다.
+age = int(input())
+print(f&quot;내년: {age + 1}&quot;)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">내년: 21</pre><div class="table-wrap"><table><thead><tr><th>구분</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>정수 변환</td><td>Integer.parseInt(&quot;20&quot;)</td><td>int(&quot;20&quot;)</td></tr><tr><td>실수 변환</td><td>Double.parseDouble(&quot;3.5&quot;)</td><td>float(&quot;3.5&quot;)</td></tr><tr><td>문자열 변환</td><td>String.valueOf(20)</td><td>str(20)</td></tr><tr><td>줄바꿈 없이 출력</td><td>System.out.print(x)</td><td>print(x, end=&quot;&quot;)</td></tr><tr><td>형식 지정</td><td>System.out.printf(&quot;%.2f&quot;, x)</td><td>print(f&quot;{x:.2f}&quot;)</td></tr></tbody></table></div><div class="alert-box"><h4>⚠️ 주의사항</h4><p>Scanner.nextInt() 뒤에 nextLine()을 호출하면 남아 있는 줄바꿈을 읽을 수 있습니다. Python input()은 한 줄씩 읽습니다. int("3.5")는 ValueError가 발생합니다.</p></div></section><section class="section-card" id="s4"><h2>04. 산술 연산과 증감 연산</h2><p>특히 나눗셈은 결과가 달라지므로 Java 문법을 그대로 옮기면 계산 오류가 생길 수 있습니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>System.out.println(10 / 3); // 3
+System.out.println(-10 / 3); // -3
+System.out.println(-10 % 3); // -1
+int count = 0;
+count++;</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>print(10 / 3)  # 일반 나눗셈
+print(10 // 3) # 내림 나눗셈
+print(-10 // 3)
+print(-10 % 3)
+count = 0
+count += 1
+print(count)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">3.3333333333333335
+3
+-4
+2
+1</pre><div class="table-wrap"><table><thead><tr><th>구분</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>거듭제곱</td><td>Math.pow(2, 3)</td><td>2 ** 3</td></tr><tr><td>정수 나눗셈</td><td>10 / 3</td><td>10 // 3</td></tr><tr><td>증가</td><td>i++</td><td>i += 1</td></tr><tr><td>감소</td><td>i--</td><td>i -= 1</td></tr></tbody></table></div><div class="alert-box"><h4>⚠️ 주의사항</h4><p>Python //는 음의 무한대 방향으로 내림합니다. Java 정수 나눗셈은 0 방향으로 잘라냅니다. Python에서 ++i는 증가가 아니라 단항 +를 두 번 적용한 표현입니다.</p></div></section><section class="section-card" id="s5"><h2>05. 비교 연산과 논리 연산</h2><p>두 언어 모두 비교 결과를 조건문에서 사용합니다. Python은 기호 대신 영어 단어를 사용하며, 연속 비교도 지원합니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>int score = 80;
+boolean ok = score &gt;= 60 &amp;&amp; score &lt;= 100;
+System.out.println(ok);</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>score = 80
+# 두 비교 조건이 모두 참인지 확인합니다.
+ok = 60 &lt;= score &lt;= 100
+print(ok)
+print(not ok)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">True
+False</pre><div class="table-wrap"><table><thead><tr><th>구분</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>AND</td><td>&amp;&amp;</td><td>and</td></tr><tr><td>OR</td><td>||</td><td>or</td></tr><tr><td>NOT</td><td>!</td><td>not</td></tr><tr><td>문자열 내용 비교</td><td>a.equals(b)</td><td>a == b</td></tr><tr><td>객체 동일성</td><td>참조 타입 a == b</td><td>a is b</td></tr></tbody></table></div><div class="alert-box"><h4>⚠️ 주의사항</h4><p>Python의 and와 or는 항상 bool을 반환하는 것이 아니라 피연산자 중 하나를 반환할 수 있습니다. 예: 빈 문자열 or "기본값" → "기본값". None 확인에는 is None을 사용합니다.</p></div></section><section class="section-card" id="s6"><h2>06. 조건문과 들여쓰기</h2><p>Java에서 중괄호가 담당하는 역할을 Python에서는 들여쓰기가 담당합니다. 조건식 끝에 콜론을 붙이고 보통 공백 4칸을 사용합니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>int score = 85;
+if (score &gt;= 90) {
+    System.out.println(&quot;A&quot;);
+} else if (score &gt;= 80) {
+    System.out.println(&quot;B&quot;);
+} else {
+    System.out.println(&quot;C&quot;);
+}</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>score = 85
+if score &gt;= 90:
+    print(&quot;A&quot;)
+elif score &gt;= 80:
+    print(&quot;B&quot;)
+else:
+    print(&quot;C&quot;)
+# 들여쓰기를 끝내면 조건과 무관하게 실행됩니다.
+print(&quot;완료&quot;)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">B
+완료</pre><div class="table-wrap"><table><thead><tr><th>구분</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>추가 조건</td><td>else if</td><td>elif</td></tr><tr><td>삼항 조건식</td><td>score &gt;= 60 ? &quot;합격&quot; : &quot;불합격&quot;</td><td>&quot;합격&quot; if score &gt;= 60 else &quot;불합격&quot;</td></tr><tr><td>빈 블록</td><td>{ }</td><td>pass</td></tr></tbody></table></div><div class="success-box"><h4>💡 핵심 이해</h4><p>elif는 앞선 조건이 모두 거짓일 때만 검사합니다. 독립적인 if를 여러 개 작성하면 각각 검사합니다.</p></div></section><section class="section-card" id="s7"><h2>07. for 반복문과 range()</h2><p>Java의 일반 for문은 초기값, 조건, 증감식을 직접 작성합니다. Python의 for문은 반복 가능한 객체에서 값을 하나씩 꺼냅니다. range()는 필요한 정수 범위를 표현합니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>for (int i = 1; i &lt;= 5; i++) {
+    System.out.println(i);
+}</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code># 끝값 6은 포함하지 않습니다.
+for i in range(1, 6):
+    print(i)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">1
+2
+3
+4
+5</pre><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>String[] names = {&quot;민수&quot;, &quot;지영&quot;};
+for (String name : names) {
+    System.out.println(name);
+}</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>names = [&quot;민수&quot;, &quot;지영&quot;]
+# 인덱스 없이 값만 꺼낼 수 있습니다.
+for name in names:
+    print(name)
+# 번호와 값이 함께 필요하면 enumerate를 사용합니다.
+for i, name in enumerate(names, start=1):
+    print(i, name)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">민수
+지영
+1 민수
+2 지영</pre><div class="table-wrap"><table><thead><tr><th>구분</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>0~4</td><td>for(int i=0; i&lt;5; i++)</td><td>range(5)</td></tr><tr><td>2,4,6,8</td><td>for(int i=2; i&lt;10; i+=2)</td><td>range(2, 10, 2)</td></tr><tr><td>5~1</td><td>for(int i=5; i&gt;=1; i--)</td><td>range(5, 0, -1)</td></tr></tbody></table></div></section><section class="section-card" id="s8"><h2>08. while, break, continue</h2><p>조건을 만족하는 동안 반복한다는 원리는 동일합니다. Python에는 Java의 do-while 문법이 없지만 while True와 break를 조합할 수 있습니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>int i = 0;
+while (i &lt; 5) {
+    i++;
+    if (i == 2) continue;
+    if (i == 4) break;
+    System.out.println(i);
+}</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>i = 0
+while i &lt; 5:
+    i += 1
+    if i == 2:
+        continue  # 이번 회차만 건너뜁니다.
+    if i == 4:
+        break  # 반복문 전체를 종료합니다.
+    print(i)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">1
+3</pre><div class="alert-box"><h4>⚠️ 주의사항</h4><p>continue 이전에 반복 변수 증가가 누락되면 무한 반복이 발생할 수 있습니다. Python의 반복문 else는 break 없이 정상 종료했을 때 실행되는 별도의 문법입니다.</p></div></section><section class="section-card" id="s9"><h2>09. 문자열 처리</h2><p>두 언어의 문자열은 불변 객체입니다. 문자열을 수정하는 메서드는 원본을 직접 바꾸지 않고 결과 문자열을 반환합니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>String s = &quot;  Python  &quot;;
+s = s.strip();
+System.out.println(s.substring(0, 3));
+System.out.println(s.toUpperCase());</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>s = &quot;  Python  &quot;
+s = s.strip()
+print(s[:3])  # 0~2번 글자
+print(s.upper())
+print(s[-1])  # 마지막 글자
+print(s[::-1]) # 역순</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">Pyt
+PYTHON
+n
+nohtyP</pre><div class="table-wrap"><table><thead><tr><th>구분</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>길이</td><td>s.length()</td><td>len(s)</td></tr><tr><td>문자 조회</td><td>s.charAt(0)</td><td>s[0]</td></tr><tr><td>포함</td><td>s.contains(&quot;Py&quot;)</td><td>&quot;Py&quot; in s</td></tr><tr><td>검색 실패</td><td>s.indexOf(&quot;x&quot;) → -1</td><td>s.find(&quot;x&quot;) → -1</td></tr><tr><td>분리</td><td>s.split(&quot;,&quot;)</td><td>s.split(&quot;,&quot;)</td></tr><tr><td>합치기</td><td>String.join(&quot;,&quot;, items)</td><td>&quot;,&quot;.join(items)</td></tr><tr><td>치환</td><td>s.replace(&quot;a&quot;, &quot;b&quot;)</td><td>s.replace(&quot;a&quot;, &quot;b&quot;)</td></tr></tbody></table></div><div class="alert-box"><h4>⚠️ 주의사항</h4><p>Java String.split은 정규식을 사용하며 기본적으로 끝의 빈 문자열을 제거합니다. Python str.split은 지정한 문자열을 구분자로 사용하며 끝의 빈 문자열도 유지합니다. Java length는 UTF-16 코드 단위, Python len은 유니코드 코드 포인트를 셉니다. 둘 다 화면에 보이는 글자 수와 다를 수 있습니다.</p></div></section><section class="section-card" id="s10"><h2>10. 배열, ArrayList와 리스트</h2><p>Java 배열은 길이가 고정되고 ArrayList는 크기를 변경할 수 있습니다. Python list는 크기를 변경할 수 있으며 여러 자료형을 담을 수 있습니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>// import java.util.ArrayList;
+ArrayList&lt;Integer&gt; nums = new ArrayList&lt;&gt;();
+nums.add(10);
+nums.add(20);
+nums.set(0, 30);
+System.out.println(nums.get(0));
+System.out.println(nums.size());</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>nums = []
+nums.append(10)
+nums.append(20)
+nums[0] = 30
+print(nums[0])
+print(len(nums))
+print(nums[-1])</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">30
+2
+20</pre><div class="table-wrap"><table><thead><tr><th>구분</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>추가</td><td>list.add(x)</td><td>list.append(x)</td></tr><tr><td>삭제 (위치)</td><td>list.remove(0)</td><td>list.pop(0)</td></tr><tr><td>삭제 (값)</td><td>list.remove(Integer.valueOf(10))</td><td>list.remove(10)</td></tr><tr><td>정렬</td><td>list.sort(null)</td><td>list.sort()</td></tr><tr><td>부분 목록</td><td>list.subList(0, 2)</td><td>list[:2]</td></tr></tbody></table></div><div class="alert-box"><h4>⚠️ 주의사항</h4><p>Java subList는 원본의 뷰이고 Python 슬라이싱은 새 리스트를 만드는 얕은 복사입니다. Python sort()는 원본을 정렬하고 None을 반환합니다. 새 리스트가 필요하면 sorted()를 사용합니다.</p></div></section><section class="section-card" id="s11"><h2>11. HashMap과 딕셔너리</h2><p>Key를 이름표처럼 사용하여 Value를 찾아냅니다. API의 JSON 객체나 학생 정보 등 여러 항목을 표현할 때 유용합니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>// import java.util.HashMap;
+HashMap&lt;String, Integer&gt; scores = new HashMap&lt;&gt;();
+scores.put(&quot;민수&quot;, 90);
+scores.put(&quot;지영&quot;, 85);
+System.out.println(scores.get(&quot;민수&quot;));
+System.out.println(scores.getOrDefault(&quot;철수&quot;, 0));</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>scores = {&quot;민수&quot;: 90, &quot;지영&quot;: 85}
+print(scores[&quot;민수&quot;])
+print(scores.get(&quot;철수&quot;, 0))
+for name, score in scores.items():
+    print(name, score)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">90
+0
+민수 90
+지영 85</pre><div class="table-wrap"><table><thead><tr><th>구분</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>추가·수정</td><td>map.put(k, v)</td><td>d[k] = v</td></tr><tr><td>키 검사</td><td>map.containsKey(k)</td><td>k in d</td></tr><tr><td>삭제</td><td>map.remove(k)</td><td>d.pop(k)</td></tr><tr><td>순회</td><td>map.entrySet()</td><td>d.items()</td></tr></tbody></table></div><div class="alert-box"><h4>⚠️ 주의사항</h4><p>Python d[k]는 키가 없으면 KeyError가 발생합니다. d.get(k)는 기본적으로 None을 반환합니다. Python dict는 삽입 순서를 보장하지만 Java HashMap은 순서를 보장하지 않습니다.</p></div></section><section class="section-card" id="s12"><h2>12. HashSet과 집합, 튜플</h2><p>집합은 중복을 제거하고 포함 관계를 검사할 때 적합합니다. 튜플은 순서가 있고 항목을 교체할 수 없는 자료형입니다. Java에는 일반적인 내장 튜플 문법이 없으며 record 등을 활용할 수 있습니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>// import java.util.HashSet;
+HashSet&lt;Integer&gt; nums = new HashSet&lt;&gt;();
+nums.add(10);
+nums.add(10);
+nums.add(20);
+System.out.println(nums.size());</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>nums = {10, 10, 20}
+print(len(nums))
+print(sorted(nums))
+point = (3, 5)
+x, y = point  # 언패킹
+print(x, y)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">2
+[10, 20]
+3 5</pre><div class="table-wrap"><table><thead><tr><th>구분</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>빈 집합</td><td>new HashSet&lt;&gt;()</td><td>set()</td></tr><tr><td>합집합</td><td>addAll (원본 변경)</td><td>a | b (새 집합)</td></tr><tr><td>교집합</td><td>retainAll (원본 변경)</td><td>a &amp; b</td></tr><tr><td>차집합</td><td>removeAll (원본 변경)</td><td>a - b</td></tr></tbody></table></div><div class="alert-box"><h4>⚠️ 주의사항</h4><p>{}는 빈 딕셔너리입니다. 원소가 한 개인 튜플은 (10,)처럼 쉼표가 필요합니다. 튜플 내부에 리스트가 있다면 그 리스트의 내용은 변경될 수 있습니다.</p></div></section><section class="section-card" id="s13"><h2>13. 함수와 메서드, return</h2><p>Java 메서드는 클래스 등에 소속되지만 Python은 클래스 밖에서도 함수를 정의할 수 있습니다. 반환 타입을 명시할 필요는 없으며 return이 없으면 None이 반환됩니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>// Main 클래스 내부, main 밖에 정의
+static int add(int a, int b) {
+    return a + b;
+}
+// main 내부: System.out.println(add(10, 20));</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>def add(a, b):
+    # 계산한 값을 호출한 위치로 돌려줍니다.
+    return a + b
+
+result = add(10, 20)
+print(result)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">30</pre><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>// 기본값은 메서드 오버로딩 등으로 구현
+static int price(int amount) {
+    return price(amount, 1000);
+}
+static int price(int amount, int fee) {
+    return amount + fee;
+}</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>def price(amount, fee=1000):
+    return amount + fee
+
+print(price(5000))
+print(price(5000, fee=2000))</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">6000
+7000</pre><div class="alert-box"><h4>⚠️ 주의사항</h4><p>Python은 같은 이름의 함수를 다시 정의하면 이전 이름 연결을 덮어씁니다. Java와 같은 매개변수 타입 기반 오버로딩은 기본 함수 정의 문법으로 지원하지 않습니다. 기본값에 리스트를 직접 넣으면 여러 호출에서 공유될 수 있습니다.</p></div></section><section class="section-card" id="s14"><h2>14. 가변 인자, 람다와 컴프리헨션</h2><p>Java의 가변 인자와 람다에 대응하는 문법을 살펴봅니다. Python의 *args는 튜플, **kwargs는 딕셔너리로 인자를 받습니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>// Main 클래스 내부, main 밖
+static int total(int... nums) {
+    int sum = 0;
+    for (int n : nums) sum += n;
+    return sum;
+}</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>def total(*nums):
+    return sum(nums)
+
+print(total(10, 20, 30))
+
+def info(**data):
+    print(data[&quot;name&quot;])
+
+info(name=&quot;민수&quot;, age=20)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">60
+민수</pre><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>// import java.util.List;
+List&lt;Integer&gt; nums = List.of(1, 2, 3, 4);
+var result = nums.stream()
+    .filter(n -&gt; n % 2 == 0)
+    .map(n -&gt; n * 2)
+    .toList();
+System.out.println(result);</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>nums = [1, 2, 3, 4]
+# 짝수만 선택하고 각각 두 배로 만듭니다.
+result = [n * 2 for n in nums if n % 2 == 0]
+print(result)
+# lambda는 간단한 표현식으로 함수를 만듭니다.
+print(list(map(lambda n: n * 2, nums)))</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">[4, 8]
+[2, 4, 6, 8]</pre><div class="success-box"><h4>💡 핵심 이해</h4><p>컴프리헨션은 반복문을 짧게 표현하는 방법입니다. 복잡한 조건이나 여러 동작이 필요하면 일반 반복문이 더 읽기 좋습니다.</p></div></section><section class="section-card" id="s15"><h2>15. 클래스, 객체, this와 self</h2><p>Java의 this와 Python의 self는 현재 객체를 가리킵니다. Python에서는 인스턴스 메서드의 첫 매개변수로 self를 명시하는 것이 관례입니다. 호출할 때는 자동으로 전달됩니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>// Main 밖에 별도 클래스로 정의
+class Student {
+    String name;
+    int score;
+    Student(String name, int score) {
+        this.name = name;
+        this.score = score;
+    }
+    void show() {
+        System.out.println(name + &quot;: &quot; + score);
+    }
+}
+// main 내부: new Student(&quot;민수&quot;, 90).show();</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>class Student:
+    def __init__(self, name, score):
+        # 전달받은 값을 현재 객체에 저장합니다.
+        self.name = name
+        self.score = score
+
+    def show(self):
+        print(f&quot;{self.name}: {self.score}&quot;)
+
+student = Student(&quot;민수&quot;, 90)
+student.show()</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">민수: 90</pre><div class="success-box"><h4>💡 핵심 이해</h4><p>Java의 생성자와 Python __init__은 초기화 역할이 비슷합니다. 엄밀히 Python에서 객체 생성은 __new__, 초기화는 __init__이 담당합니다. student.show()는 이 예제에서 Student.show(student)와 같은 효과를 냅니다.</p></div></section><section class="section-card" id="s16"><h2>16. 상속, 오버라이딩, 접근 제어</h2><p>부모 클래스의 기능을 물려받고 자식 클래스에서 필요한 동작을 재정의할 수 있습니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>class Animal {
+    void speak() {
+        System.out.println(&quot;동물 소리&quot;);
+    }
+}
+class Dog extends Animal {
+    @Override
+    void speak() {
+        System.out.println(&quot;멍멍&quot;);
+    }
+}
+// main 내부: new Dog().speak();</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>class Animal:
+    def speak(self):
+        print(&quot;동물 소리&quot;)
+
+class Dog(Animal):
+    def speak(self):
+        print(&quot;멍멍&quot;)
+
+Dog().speak()</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">멍멍</pre><div class="table-wrap"><table><thead><tr><th>구분</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>부모 초기화</td><td>super(...)</td><td>super().__init__(...)</td></tr><tr><td>접근 제어</td><td>private, protected, public</td><td>_name 관례, __name 이름 맹글링</td></tr><tr><td>클래스 메서드</td><td>static 메서드 등</td><td>@classmethod (cls 전달)</td></tr><tr><td>정적 메서드</td><td>static</td><td>@staticmethod</td></tr><tr><td>문자열 표현</td><td>toString()</td><td>__str__()</td></tr></tbody></table></div><div class="alert-box"><h4>⚠️ 주의사항</h4><p>Python의 __name은 Java private와 동일한 보안 장치가 아닙니다. Python은 다중 상속을 지원하며 Java 클래스는 단일 클래스 상속을 사용합니다. Java 인터페이스는 여러 개 구현할 수 있습니다.</p></div></section><section class="section-card" id="s17"><h2>17. 참조, 복사, 값 비교</h2><p>리스트나 객체를 다른 변수에 대입하면 두 이름이 같은 객체를 가리킬 수 있습니다. 새 객체가 자동으로 생성되는 것은 아닙니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>// import java.util.ArrayList;
+// import java.util.List;
+var a = new ArrayList&lt;&gt;(List.of(10, 20));
+var b = a;
+b.add(30);
+System.out.println(a);
+var c = new ArrayList&lt;&gt;(a);</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>a = [10, 20]
+b = a  # 같은 리스트를 가리킵니다.
+b.append(30)
+print(a)
+c = a.copy()  # 새로운 바깥 리스트
+c.append(40)
+print(a)
+print(c)
+print(a is b)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">[10, 20, 30]
+[10, 20, 30]
+[10, 20, 30, 40]
+True</pre><div class="alert-box"><h4>⚠️ 주의사항</h4><p>얕은 복사는 내부 객체까지 복제하지 않습니다. 중첩 리스트까지 복사할 필요가 있으면 copy.deepcopy()를 검토합니다. Java와 Python 모두 인자 전달 시 참조를 통해 가변 객체를 변경할 수 있지만, 매개변수에 다른 객체를 대입한다고 호출자의 변수 자체가 바뀌지는 않습니다.</p></div></section><section class="section-card" id="s18"><h2>18. 예외 처리 미리보기</h2><p>오류가 발생했을 때 프로그램이 바로 종료되지 않도록 처리하는 문법입니다. 다음 정규 12차시에서 자세히 다룰 내용입니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>try {
+    int n = Integer.parseInt(&quot;abc&quot;);
+} catch (NumberFormatException e) {
+    System.out.println(&quot;숫자가 아닙니다.&quot;);
+} finally {
+    System.out.println(&quot;완료&quot;);
+}</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>try:
+    n = int(&quot;abc&quot;)
+except ValueError:
+    print(&quot;숫자가 아닙니다.&quot;)
+finally:
+    print(&quot;완료&quot;)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">숫자가 아닙니다.
+완료</pre><div class="table-wrap"><table><thead><tr><th>구분</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>예외 포착</td><td>catch (Exception e)</td><td>except Exception as e:</td></tr><tr><td>예외 발생</td><td>throw new IllegalArgumentException(...)</td><td>raise ValueError(...)</td></tr><tr><td>예외 선언</td><td>throws IOException</td><td>대응하는 필수 선언 없음</td></tr><tr><td>자원 정리</td><td>try-with-resources</td><td>with</td></tr></tbody></table></div><div class="alert-box"><h4>⚠️ 주의사항</h4><p>Java의 checked exception은 컴파일러가 처리 또는 선언 여부를 검사합니다. Python은 이러한 컴파일 시 예외 선언 의무가 없습니다. 가능한 구체적인 예외 타입을 처리하는 것이 좋습니다.</p></div></section><section class="section-card" id="s19"><h2>19. 종합 실습: 학생 성적 처리</h2><p>지금까지 배운 리스트, 반복문, 조건문, 함수, 문자열 포매팅을 하나의 예제로 연결합니다. 60점 이상인 학생의 수와 평균을 구합니다.</p><div class="compare"><div><div class="code-label"><span class="lang">Java</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box java"><code>// Main 클래스 내부, main 밖
+static boolean passed(int score) {
+    return score &gt;= 60;
+}
+// 다음 코드는 main 내부
+// int[] scores = {90, 55, 80};
+// int total = 0, count = 0;
+// for (int score : scores) {
+//     total += score;
+//     if (passed(score)) count++;
+// }
+// System.out.printf(&quot;평균: %.2f%n&quot;, (double) total / scores.length);
+// System.out.println(&quot;합격: &quot; + count);</code></pre></div><div><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>def passed(score):
+    return score &gt;= 60
+
+scores = [90, 55, 80]
+total = 0
+count = 0
+for score in scores:
+    total += score
+    if passed(score):
+        count += 1
+print(f&quot;평균: {total / len(scores):.2f}&quot;)
+print(f&quot;합격: {count}&quot;)</code></pre></div></div><div class="output-label">Python 실행 결과</div><pre class="output">평균: 75.00
+합격: 2</pre><div class="success-box"><h4>💡 핵심 이해</h4><p>Java에서 정수 합계를 정수 개수로 나누면 소수점이 사라질 수 있어 double 변환이 필요합니다. Python /는 실수 나눗셈입니다. 두 언어 모두 빈 목록이라면 별도 처리가 필요합니다.</p></div></section><section class="section-card" id="s20"><h2>20. 연습 문제 12개 및 정답</h2><p>Java 문법을 Python으로 직접 바꾸어 보세요. 정답을 펼치기 전에 VS Code에서 직접 작성하는 것을 권장합니다.</p><div class="exercise"><h3>문제 01. Java의 int x = 10; 을 Python으로 바꾸고 출력하세요.</h3><details><summary>정답 및 해설 보기</summary><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>x = 10
+print(x)</code></pre><pre class="output">10</pre><p>Python은 변수 선언에 int를 붙이지 않습니다.</p></details></div><div class="exercise"><h3>문제 02. 10과 3의 몫, 나머지를 각각 출력하세요.</h3><details><summary>정답 및 해설 보기</summary><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>print(10 // 3)
+print(10 % 3)</code></pre><pre class="output">3
+1</pre><p>/는 일반 나눗셈입니다.</p></details></div><div class="exercise"><h3>문제 03. 점수가 80 이상이고 100 이하이면 합격을 출력하세요.</h3><details><summary>정답 및 해설 보기</summary><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>score = 85
+if 80 &lt;= score &lt;= 100:
+    print(&quot;합격&quot;)</code></pre><pre class="output">합격</pre><p>연속 비교와 들여쓰기를 사용합니다.</p></details></div><div class="exercise"><h3>문제 04. Java for(int i=1; i&lt;=5; i++)에 대응하는 코드를 작성하세요.</h3><details><summary>정답 및 해설 보기</summary><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>for i in range(1, 6):
+    print(i)</code></pre><pre class="output">1
+2
+3
+4
+5</pre><p>끝값은 포함되지 않습니다.</p></details></div><div class="exercise"><h3>문제 05. 문자열 &quot;Python&quot;의 마지막 글자와 처음 세 글자를 출력하세요.</h3><details><summary>정답 및 해설 보기</summary><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>s = &quot;Python&quot;
+print(s[-1])
+print(s[:3])</code></pre><pre class="output">n
+Pyt</pre><p>음수 인덱스와 슬라이싱을 사용합니다.</p></details></div><div class="exercise"><h3>문제 06. ArrayList에 해당하는 리스트에 10과 20을 추가하세요.</h3><details><summary>정답 및 해설 보기</summary><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>nums = []
+nums.append(10)
+nums.append(20)
+print(nums)</code></pre><pre class="output">[10, 20]</pre><p>append는 원본 리스트를 변경합니다.</p></details></div><div class="exercise"><h3>문제 07. HashMap처럼 이름과 점수를 저장하고 없는 이름은 0으로 조회하세요.</h3><details><summary>정답 및 해설 보기</summary><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>scores = {&quot;민수&quot;: 90}
+print(scores.get(&quot;지영&quot;, 0))</code></pre><pre class="output">0</pre><p>get의 두 번째 인자는 기본 반환값입니다.</p></details></div><div class="exercise"><h3>문제 08. 두 수를 받아 곱을 반환하는 함수를 정의하세요.</h3><details><summary>정답 및 해설 보기</summary><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>def multiply(a, b):
+    return a * b
+
+print(multiply(3, 4))</code></pre><pre class="output">12</pre><p>return은 호출 위치로 값을 돌려줍니다.</p></details></div><div class="exercise"><h3>문제 09. 리스트 [1, 2, 3, 4]에서 짝수만 추출하세요.</h3><details><summary>정답 및 해설 보기</summary><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>nums = [1, 2, 3, 4]
+print([n for n in nums if n % 2 == 0])</code></pre><pre class="output">[2, 4]</pre><p>컴프리헨션을 사용하면 한 줄로 표현할 수 있습니다.</p></details></div><div class="exercise"><h3>문제 10. 이름을 저장하고 출력하는 Person 클래스를 작성하세요.</h3><details><summary>정답 및 해설 보기</summary><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def show(self):
+        print(self.name)
+
+Person(&quot;민수&quot;).show()</code></pre><pre class="output">민수</pre><p>this.name에 대응하는 문법은 self.name입니다.</p></details></div><div class="exercise"><h3>문제 11. 리스트 원본을 변경하지 않고 복사본에 30을 추가하세요.</h3><details><summary>정답 및 해설 보기</summary><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>a = [10, 20]
+b = a.copy()
+b.append(30)
+print(a)
+print(b)</code></pre><pre class="output">[10, 20]
+[10, 20, 30]</pre><p>단순 대입은 복사가 아닙니다.</p></details></div><div class="exercise"><h3>문제 12. 정수가 아닌 문자열을 변환할 때 예외를 처리하세요.</h3><details><summary>정답 및 해설 보기</summary><div class="code-label"><span class="py">Python</span><button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box "><code>try:
+    int(&quot;abc&quot;)
+except ValueError:
+    print(&quot;변환 실패&quot;)</code></pre><pre class="output">변환 실패</pre><p>Java catch에 대응하는 키워드는 except입니다.</p></details></div></section><section class="section-card" id="s21"><h2>21. 핵심 문법 한눈에 보기</h2><div class="table-wrap"><table><thead><tr><th>구분</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>변수</td><td>int n = 10;</td><td>n = 10</td></tr><tr><td>출력</td><td>System.out.println(n);</td><td>print(n)</td></tr><tr><td>조건</td><td>if (n &gt; 0) { ... }</td><td>if n &gt; 0:</td></tr><tr><td>반복</td><td>for (int i=0; i&lt;5; i++)</td><td>for i in range(5):</td></tr><tr><td>논리값</td><td>true / false</td><td>True / False</td></tr><tr><td>없음</td><td>null</td><td>None</td></tr><tr><td>논리 연산</td><td>&amp;&amp; / || / !</td><td>and / or / not</td></tr><tr><td>리스트</td><td>ArrayList</td><td>list</td></tr><tr><td>맵</td><td>HashMap</td><td>dict</td></tr><tr><td>집합</td><td>HashSet</td><td>set</td></tr><tr><td>함수</td><td>static int f(int n)</td><td>def f(n):</td></tr><tr><td>객체 생성</td><td>new Student()</td><td>Student()</td></tr><tr><td>현재 객체</td><td>this</td><td>self</td></tr><tr><td>상속</td><td>extends</td><td>class Child(Parent):</td></tr><tr><td>예외</td><td>catch</td><td>except</td></tr></tbody></table></div></section><section class="section-card" id="s22"><h2>22. 학습 완료 체크리스트</h2><div class="checks"><label><input type="checkbox"> 중괄호 대신 들여쓰기로 블록을 만들 수 있습니다.</label><label><input type="checkbox"> 정적 타입과 동적 타입의 차이를 설명할 수 있습니다.</label><label><input type="checkbox"> /와 //의 차이 및 음수 나눗셈을 이해했습니다.</label><label><input type="checkbox"> range의 끝값이 제외되는 이유를 이해했습니다.</label><label><input type="checkbox"> 문자열 내용 비교와 객체 동일성을 구분할 수 있습니다.</label><label><input type="checkbox"> ArrayList, HashMap, HashSet에 대응하는 자료형을 사용할 수 있습니다.</label><label><input type="checkbox"> 함수의 return과 print를 구분할 수 있습니다.</label><label><input type="checkbox"> self와 __init__의 역할을 설명할 수 있습니다.</label><label><input type="checkbox"> 단순 대입과 복사를 구별할 수 있습니다.</label><label><input type="checkbox"> try와 except를 사용하여 예외를 처리할 수 있습니다.</label></div></section><div class="memorize-box"><h2>🎯 핵심 요약</h2><p>Java에서 배운 프로그래밍 개념은 그대로 활용하세요.<br>Python에서는 들여쓰기, 동적 타입, 반복 가능한 객체, 자료형별 메서드에 익숙해지는 것이 중요합니다.</p></div></div><script>async function copyCode(b){const t=b.parentElement.nextElementSibling.innerText;try{await navigator.clipboard.writeText(t);b.textContent="복사 완료"}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();b.textContent=ok?"복사 완료":"직접 복사해 주세요"}setTimeout(()=>b.textContent="코드 복사",1500)}</script></body></html>

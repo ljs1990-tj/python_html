@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Python 02. 변수와 기본 자료형</title><style>
+        :root {
+            --primary: #1e293b;
+            --secondary: #2563eb; /* Blue */
+            --accent: #e11d48; /* Rose */
+            --success: #059669; /* Emerald */
+            --warning: #d97706; /* Amber */
+            --info: #0284c7; /* Light Blue */
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            background-color: var(--bg-color);
+            color: #334155;
+            line-height: 1.7;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* 👑 헤더 스타일 */
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .header h1 { margin: 0 0 15px 0; font-size: 2.3rem; color: #f8fafc; }
+        .header p { font-size: 1.15rem; color: #bfdbfe; margin: 0; }
+
+        /* 섹션 공통 스타일 */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 15px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        /* SQL 코드 박스 */
+        .sql-box {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.05rem;
+            margin: 15px 0;
+            line-height: 1.5;
+            overflow-x: auto;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .keyword { color: #f472b6; font-weight: bold; } /* Pink */
+        .string { color: #a7f3d0; } /* Light Green */
+        .comment { color: #94a3b8; font-style: italic; }
+
+        /* 비교 테이블 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            background: white;
+            margin-top: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        th, td { border: 1px solid var(--border); padding: 15px; text-align: left; line-height: 1.6; }
+        th { background-color: #f1f5f9; color: var(--primary); text-align: center; }
+        .center { text-align: center; }
+
+        /* 2단 그리드 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .item-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--info);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .item-card h3 { margin-top: 0; color: var(--info); font-size: 1.2rem; border-bottom: 1px dashed #bae6fd; padding-bottom: 10px; }
+
+        /* 기출 함정 박스 */
+        .alert-box {
+            background: #fef2f2;
+            border-left: 5px solid var(--accent);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+        .alert-box h4 { margin: 0 0 10px 0; color: var(--accent); display: flex; align-items: center; }
+        
+        .success-box {
+            background: #f0fdf4;
+            border-left: 5px solid var(--success);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+        .success-box h4 { margin: 0 0 10px 0; color: var(--success); display: flex; align-items: center; }
+
+        .highlight { background: linear-gradient(180deg, rgba(255,255,255,0) 60%, #fef08a 40%); font-weight: bold; color: var(--primary); }
+
+        /* 1초 암기 박스 */
+        .memorize-box {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            margin-top: 40px;
+        }
+        
+        .memorize-box h2 { border: none; justify-content: center; color: #facc15; padding-bottom: 0; margin-bottom: 15px; }
+    
+*{box-sizing:border-box} a{color:var(--secondary);overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere} .steps{padding-left:25px}.steps li{padding:8px 0}.mock{border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;max-width:530px;margin:20px auto;background:#f8fafc}.mockbar{background:#1e293b;color:white;padding:10px 18px;font-size:.9rem}.mockbody{padding:24px}.checkline{background:#fef08a;padding:12px;font-weight:bold}.search{border:1px solid #94a3b8;background:white;padding:10px;border-radius:5px}.install{display:inline-block;background:#2563eb;color:white;padding:5px 20px;border-radius:4px}.flow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.flow span{background:#eff6ff;border:1px solid #bfdbfe;padding:15px;text-align:center;border-radius:8px;flex:1;min-width:110px}kbd{background:#f1f5f9;border:1px solid #cbd5e1;padding:2px 6px;border-radius:4px}summary{cursor:pointer;color:#2563eb;font-weight:bold}.checks label{display:block;padding:5px}.table-wrap{overflow-x:auto}@media(max-width:600px){body{padding:15px 10px}.section-card,.header{padding:22px}.header h1{font-size:1.65rem}.grid-2{grid-template-columns:1fr}h2{font-size:1.3rem}}@media print{body{padding:0;background:white}.section-card{box-shadow:none;margin-bottom:15px}.header,.memorize-box,.sql-box{print-color-adjust:exact;-webkit-print-color-adjust:exact}h2,h3{break-after:avoid}}
+ .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.toc a{color:#2563eb;text-decoration:none;padding:8px;background:#f1f5f9;border-radius:6px}.sql-box{white-space:pre;tab-size:4;margin-top:0}.code-label,.output-label{font-size:.85rem;font-weight:bold;color:#475569;margin-top:18px;display:flex;justify-content:space-between;align-items:center}.code-label button{border:1px solid #cbd5e1;background:white;border-radius:5px;padding:5px 10px;cursor:pointer}.output{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:15px;overflow:auto;color:#166534}.diagram{display:flex;align-items:center;justify-content:center;gap:20px;margin:25px 0}.diagram div{background:#eff6ff;border:2px solid #93c5fd;padding:18px 30px;border-radius:10px;text-align:center}.diagram strong{font-size:1.5rem}.exercise{margin:15px 0}.exercise summary{cursor:pointer;color:#2563eb;font-weight:bold}.check{display:block;padding:9px}.table-wrap{overflow:auto}h3{margin-top:28px} @media(max-width:600px){body{padding:15px 10px}.section-card,.header{padding:20px}.header h1{font-size:1.7rem}.diagram div{padding:12px}.sql-box{font-size:.9rem}} @media print{body{background:white;padding:0}.section-card{box-shadow:none}.code-label button{display:none}pre{white-space:pre-wrap!important}h2,h3{break-after:avoid}}</style></head><body><main class="container"><header class="header"><div>PYTHON BASIC · CHAPTER 02</div><h1>🐍 변수와 기본 자료형 완벽 이해</h1><p>데이터를 저장하고, 종류를 구분하고, 원하는 형태로 바꾸는 방법을 배웁니다.</p></header><section class="section-card"><h2>학습 목표 및 목차</h2><p>1차시에서 설치한 VS Code에서 <code>02_variables.py</code> 파일을 만든 뒤 예제를 하나씩 실행해 보세요. 예제는 각각 독립적으로 실행할 수 있습니다.</p><div class="toc"><a href="#s1">01. 변수란 무엇인가요?</a><a href="#s2">02. 변수 만들기와 값 변경</a><a href="#s3">03. 변수 이름 작성 규칙</a><a href="#s4">04. 기본 자료형 한눈에 보기</a><a href="#s5">05. 정수 int</a><a href="#s6">06. 실수 float</a><a href="#s7">07. 문자열 str</a><a href="#s8">08. 논리형 bool</a><a href="#s9">09. 값이 없음을 나타내는 None</a><a href="#s10">10. type()과 동적 타이핑</a><a href="#s11">11. 자료형 변환</a><a href="#s12">12. 자주 발생하는 오류</a><a href="#s13">13. 종합 실습</a><a href="#s14">14. 연습 문제와 정답</a></div></section><section class="section-card" id="s1"><h2>1. 변수란 무엇인가요?</h2><p>프로그램은 이름, 나이, 가격처럼 다양한 데이터를 다룹니다. <strong>변수(variable)는 데이터를 다시 사용하기 위해 붙이는 이름</strong>입니다. 물건에 이름표를 붙인다고 생각하면 쉽습니다.</p><div class="diagram"><div>변수 이름<br><strong>age</strong></div><span>→</span><div>정수 객체<br><strong>20</strong></div></div><p>파이썬에서는 변수가 객체를 가리킵니다. 상자 비유도 유용하지만 실제로는 이름표에 더 가깝습니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># age라는 이름으로 정수 20을 기억합니다.
+age = 20
+# age가 가리키는 값을 화면에 출력합니다.
+print(age)
+# 같은 값을 다시 사용할 수 있습니다.
+print(age)</code></pre><div class="output-label">실행 결과</div><pre class="output">20
+20</pre><div class="success-box"><h4>핵심</h4><p><code>print(age)</code>는 변수의 값을, <code>print("age")</code>는 글자 age 자체를 출력합니다.</p></div><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>age = 20
+print(age)
+print(&quot;age&quot;)</code></pre><div class="output-label">실행 결과</div><pre class="output">20
+age</pre></section><section class="section-card" id="s2"><h2>2. 변수 만들기와 값 변경</h2><p><code>변수이름 = 값</code> 형태로 작성합니다. 오른쪽 값을 먼저 계산하고 왼쪽 이름에 연결합니다. 등호는 수학의 같다는 뜻이 아니라 <strong>대입</strong>입니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 처음에는 10을 저장합니다.
+score = 10
+print(score)
+# 같은 이름에 새로운 값 30을 연결합니다.
+score = 30
+print(score)
+# 기존 값에 5를 더한 결과를 다시 score에 연결합니다.
+score = score + 5
+print(score)</code></pre><div class="output-label">실행 결과</div><pre class="output">10
+30
+35</pre><h3>변수끼리 대입하면?</h3><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>a = 10
+# b도 현재 a가 가리키는 정수 10을 가리킵니다.
+b = a
+# a만 새로운 정수 20을 가리키게 합니다.
+a = 20
+print(a)
+print(b)</code></pre><div class="output-label">실행 결과</div><pre class="output">20
+10</pre><p>b는 자동으로 20으로 바뀌지 않습니다. 정수는 변경할 수 없는 객체이며, 여기서는 a의 연결만 바뀝니다. 리스트처럼 변경 가능한 객체는 이후 차시에서 다룹니다.</p><h3>Java와 비교</h3><div class="code-label">Java</div><pre class="sql-box"><code>int age = 20;
+age = 30;</code></pre><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>age = 20
+age = 30
+print(age)</code></pre><div class="output-label">실행 결과</div><pre class="output">30</pre><p>파이썬은 앞에 int를 붙이지 않으며 문장 끝 세미콜론도 일반적으로 사용하지 않습니다.</p></section><section class="section-card" id="s3"><h2>3. 변수 이름 작성 규칙</h2><div class="table-wrap"><table><tr><th>규칙</th><th>가능한 예</th><th>잘못된 예</th></tr><tr><td>숫자로 시작하지 않기</td><td>score1</td><td>1score</td></tr><tr><td>공백·하이픈 사용하지 않기</td><td>user_name</td><td>user name, user-name</td></tr><tr><td>예약어 사용하지 않기</td><td>class_name</td><td>class, if</td></tr><tr><td>대소문자 구분</td><td>age, Age</td><td>서로 다른 이름입니다</td></tr></table></div><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 여러 단어는 밑줄로 연결하는 snake_case를 권장합니다.
+user_name = &quot;홍길동&quot;
+user_age = 20
+age = 10
+Age = 30
+print(user_name, user_age)
+print(age, Age)</code></pre><div class="output-label">실행 결과</div><pre class="output">홍길동 20
+10 30</pre><div class="alert-box"><h4>주의</h4><p>한글 변수명도 가능하지만 협업에서는 영문 이름을 권장합니다. print, str, int 같은 내장 기능 이름을 변수명으로 사용하면 기존 기능을 가릴 수 있습니다.</p></div></section><section class="section-card" id="s4"><h2>4. 기본 자료형 한눈에 보기</h2><p>자료형(type)은 데이터의 종류입니다. 종류에 따라 가능한 계산과 사용 방법이 달라집니다.</p><div class="table-wrap"><table><tr><th>파이썬</th><th>의미</th><th>예시</th><th>Java 비교</th></tr><tr><td>int</td><td>정수</td><td>20, -5, 0</td><td>int, long 등</td></tr><tr><td>float</td><td>실수</td><td>3.14, -0.5</td><td>double과 유사</td></tr><tr><td>str</td><td>문자열</td><td>"안녕", "123"</td><td>String</td></tr><tr><td>bool</td><td>참/거짓</td><td>True, False</td><td>boolean</td></tr><tr><td>NoneType</td><td>값 없음</td><td>None</td><td>null과 유사 (동일하지 않음)</td></tr></table></div><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># type()은 값의 자료형을 알려줍니다.
+print(type(20))
+print(type(3.14))
+print(type(&quot;20&quot;))
+print(type(True))
+print(type(None))</code></pre><div class="output-label">실행 결과</div><pre class="output">&lt;class &#x27;int&#x27;&gt;
+&lt;class &#x27;float&#x27;&gt;
+&lt;class &#x27;str&#x27;&gt;
+&lt;class &#x27;bool&#x27;&gt;
+&lt;class &#x27;NoneType&#x27;&gt;</pre><div class="success-box"><h4>꼭 구분하세요</h4><p>20은 계산할 수 있는 정수이고 "20"은 두 글자로 이루어진 문자열입니다. 화면에 출력하면 같아 보여도 자료형은 다릅니다.</p></div></section><section class="section-card" id="s5"><h2>5. 정수 int</h2><p>int는 소수점이 없는 정수입니다. 양수, 음수, 0 모두 가능합니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>age = 20
+balance = -5000
+count = 0
+# 밑줄은 큰 숫자를 읽기 쉽게 구분합니다.
+price = 1_000_000
+print(age, balance, count, price)
+# 정수끼리 더하면 정수가 됩니다.
+print(10 + 3)
+# /는 정수끼리 계산해도 실수를 반환합니다.
+print(10 / 2)
+# //는 내림 나눗셈입니다.
+print(10 // 3)
+print(-10 // 3)</code></pre><div class="output-label">실행 결과</div><pre class="output">20 -5000 0 1000000
+13
+5.0
+3
+-4</pre><p>Java의 int는 32비트 범위가 정해져 있지만 파이썬 int는 사용 가능한 메모리 등의 한도 안에서 매우 큰 정수를 다룰 수 있습니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>print(2 ** 100)</code></pre><div class="output-label">실행 결과</div><pre class="output">1267650600228229401496703205376</pre><div class="success-box"><h4>Java와 나눗셈 차이</h4><p>Java에서 정수 10 / 3은 3이지만 파이썬에서는 약 3.333입니다. 파이썬 //는 음수에서도 아래쪽 정수로 내림하므로 Java 정수 나눗셈과 항상 같지는 않습니다.</p></div></section><section class="section-card" id="s6"><h2>6. 실수 float</h2><p>float는 소수점이 있는 수를 다룹니다. 3.0도 int가 아닌 float입니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>height = 175.5
+weight = 65.2
+print(height, weight)
+print(type(3.0))
+# 정수와 실수를 더하면 실수가 됩니다.
+print(10 + 0.5)
+# 컴퓨터의 이진 부동소수점 표현 때문에 오차가 생길 수 있습니다.
+print(0.1 + 0.2)
+# round()로 소수 둘째 자리까지 반올림한 값을 얻습니다.
+print(round(0.1 + 0.2, 2))</code></pre><div class="output-label">실행 결과</div><pre class="output">175.5 65.2
+&lt;class &#x27;float&#x27;&gt;
+10.5
+0.30000000000000004
+0.3</pre><div class="alert-box"><h4>실수는 항상 정확하지 않습니다</h4><p>Java double에서도 비슷한 문제가 발생합니다. 금액처럼 정확한 십진수 계산이 필요할 때는 정수 단위 또는 decimal.Decimal 등을 고려합니다. round()가 모든 오차를 없애는 것은 아닙니다.</p></div></section><section class="section-card" id="s7"><h2>7. 문자열 str</h2><p>문자열은 글자들의 모음입니다. 작은따옴표와 큰따옴표 모두 사용할 수 있습니다. Java와 달리 파이썬에는 별도의 char 자료형이 없습니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>name = &quot;홍길동&quot;
+city = &#x27;인천&#x27;
+letter = &#x27;A&#x27;
+print(name, city, letter)
+print(type(letter))
+# 따옴표 종류를 다르게 사용하면 문장 안에 따옴표를 넣을 수 있습니다.
+print(&quot;I&#x27;m a student&quot;)
+# 역슬래시 n은 줄바꿈을 뜻합니다.
+print(&quot;안녕하세요\n반갑습니다&quot;)
+# 세 개의 따옴표는 여러 줄 문자열을 만들 수 있습니다.
+message = &quot;&quot;&quot;첫 번째 줄
+두 번째 줄&quot;&quot;&quot;
+print(message)</code></pre><div class="output-label">실행 결과</div><pre class="output">홍길동 인천 A
+&lt;class &#x27;str&#x27;&gt;
+I&#x27;m a student
+안녕하세요
+반갑습니다
+첫 번째 줄
+두 번째 줄</pre><h3>문자열 연결과 반복</h3><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>first = &quot;홍&quot;
+last = &quot;길동&quot;
+print(first + last)
+print(&quot;안녕 &quot; * 3)
+# len()은 문자열의 길이를 알려줍니다.
+print(len(&quot;Python&quot;))
+# 인덱스는 0부터 시작합니다.
+print(&quot;Python&quot;[0])
+print(&quot;Python&quot;[-1])</code></pre><div class="output-label">실행 결과</div><pre class="output">홍길동
+안녕 안녕 안녕 
+6
+P
+n</pre><h3>변수와 문자열을 함께 출력하는 f-string</h3><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>name = &quot;홍길동&quot;
+age = 20
+# f를 붙이고 중괄호 안에 변수를 넣으면 값이 들어갑니다.
+print(f&quot;제 이름은 {name}이고 나이는 {age}살입니다.&quot;)
+print(f&quot;내년에는 {age + 1}살입니다.&quot;)</code></pre><div class="output-label">실행 결과</div><pre class="output">제 이름은 홍길동이고 나이는 20살입니다.
+내년에는 21살입니다.</pre><div class="code-label">Java</div><pre class="sql-box"><code>String name = &quot;홍길동&quot;;
+int age = 20;
+System.out.println(&quot;이름: &quot; + name + &quot;, 나이: &quot; + age);</code></pre><div class="alert-box"><h4>Java와 다른 점</h4><p>Java는 문자열 + 정수 연결을 허용하지만 파이썬은 <code>"나이: " + 20</code>에서 TypeError가 발생합니다. str(20) 또는 f-string을 사용하세요.</p></div></section><section class="section-card" id="s8"><h2>8. 논리형 bool</h2><p>bool은 참(True) 또는 거짓(False)을 나타냅니다. 로그인 여부, 성인 여부 등을 저장할 때 사용합니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>is_login = True
+is_admin = False
+print(is_login, is_admin)
+# 비교 결과도 bool입니다.
+print(20 &gt; 18)
+print(10 == 20)
+print(type(is_login))</code></pre><div class="output-label">실행 결과</div><pre class="output">True False
+True
+False
+&lt;class &#x27;bool&#x27;&gt;</pre><div class="table-wrap"><table><tr><th>Python</th><th>Java</th></tr><tr><td>True / False</td><td>true / false</td></tr><tr><td>bool</td><td>boolean</td></tr></table></div><div class="alert-box"><h4>주의</h4><p>True와 False의 첫 글자는 대문자입니다. "True"는 문자열이지 논리형이 아닙니다.</p></div></section><section class="section-card" id="s9"><h2>9. 값이 없음을 나타내는 None</h2><p>None은 아직 값이 없거나 결과가 없음을 나타내는 특별한 객체입니다. 변수 자체가 만들어지지 않은 상태와는 다릅니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 아직 전화번호를 입력하지 않았습니다.
+phone = None
+print(phone)
+print(type(phone))
+# None인지 확인할 때는 is None을 사용합니다.
+print(phone is None)
+phone = &quot;010-1234-5678&quot;
+print(phone is None)</code></pre><div class="output-label">실행 결과</div><pre class="output">None
+&lt;class &#x27;NoneType&#x27;&gt;
+True
+False</pre><div class="table-wrap"><table><tr><th>값</th><th>의미</th></tr><tr><td>None</td><td>값 없음</td></tr><tr><td>0</td><td>정수 0</td></tr><tr><td>""</td><td>길이가 0인 문자열</td></tr><tr><td>False</td><td>논리형 거짓</td></tr></table></div><p>Java의 null과 비슷한 용도로 쓰지만, 파이썬의 None은 NoneType이라는 자료형을 가진 객체입니다.</p></section><section class="section-card" id="s10"><h2>10. type()과 동적 타이핑</h2><p>파이썬은 동적 타이핑 언어입니다. 변수 이름에 자료형이 고정되지 않고, 실행 중 가리키는 객체의 자료형이 달라질 수 있습니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>value = 100
+print(value, type(value))
+value = &quot;백&quot;
+print(value, type(value))
+value = True
+print(value, type(value))</code></pre><div class="output-label">실행 결과</div><pre class="output">100 &lt;class &#x27;int&#x27;&gt;
+백 &lt;class &#x27;str&#x27;&gt;
+True &lt;class &#x27;bool&#x27;&gt;</pre><div class="code-label">Java</div><pre class="sql-box"><code>int value = 100;
+// value = &quot;백&quot;; // 컴파일 오류</code></pre><p>Java의 var도 처음 추론한 타입이 고정되므로 파이썬의 동적 타이핑과 다릅니다. 파이썬의 타입 힌트 <code>age: int = 20</code>는 기본 실행 환경에서 타입을 강제하지 않습니다.</p><div class="success-box"><h4>권장 습관</h4><p>자료형을 바꿀 수 있다고 해서 의미 없이 바꾸지는 마세요. 나이는 정수, 이름은 문자열처럼 일관되게 관리하면 오류를 줄일 수 있습니다.</p></div></section><section class="section-card" id="s11"><h2>11. 자료형 변환</h2><p>형 변환은 값을 다른 자료형으로 표현하는 과정입니다. 기존 객체를 직접 바꾸는 것이 아니라 변환 결과를 얻습니다.</p><div class="table-wrap"><table><tr><th>함수</th><th>변환 결과</th><th>예시</th></tr><tr><td>int()</td><td>정수</td><td>int("20") → 20</td></tr><tr><td>float()</td><td>실수</td><td>float("3.14") → 3.14</td></tr><tr><td>str()</td><td>문자열</td><td>str(20) → "20"</td></tr><tr><td>bool()</td><td>논리형</td><td>bool(0) → False</td></tr></table></div><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>text = &quot;100&quot;
+number = int(text)
+print(number + 50)
+print(type(text))
+print(type(number))
+# int는 실수의 소수 부분을 0 방향으로 버립니다.
+print(int(3.9))
+print(int(-3.9))
+print(float(&quot;3.14&quot;))
+print(&quot;가격: &quot; + str(5000))</code></pre><div class="output-label">실행 결과</div><pre class="output">150
+&lt;class &#x27;str&#x27;&gt;
+&lt;class &#x27;int&#x27;&gt;
+3
+-3
+3.14
+가격: 5000</pre><h3>bool()의 변환 규칙</h3><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>print(bool(0))
+print(bool(1))
+print(bool(-1))
+print(bool(&quot;&quot;))
+print(bool(&quot;False&quot;))
+print(bool(&quot;0&quot;))
+print(bool(None))</code></pre><div class="output-label">실행 결과</div><pre class="output">False
+True
+True
+False
+True
+True
+False</pre><div class="alert-box"><h4>중요한 함정</h4><p>비어 있지 않은 문자열은 내용이 False나 0이어도 True입니다. int("3.14")는 ValueError가 발생합니다. 소수 문자열은 float()로 변환한 후 필요하면 int()를 사용합니다.</p></div><h3>미리 보는 input()</h3><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># input()은 숫자를 입력해도 문자열을 반환합니다.
+age_text = input(&quot;나이를 입력하세요: &quot;)
+age = int(age_text)
+print(f&quot;내년 나이: {age + 1}&quot;)</code></pre><pre class="output">나이를 입력하세요: 20
+내년 나이: 21</pre><p>입력과 출력은 4차시에서 자세히 배웁니다. 여기서는 변환이 필요한 이유만 이해하세요.</p></section><section class="section-card" id="s12"><h2>12. 자주 발생하는 오류</h2><div class="table-wrap"><table><tr><th>잘못된 코드</th><th>오류</th><th>해결</th></tr><tr><td>print(age) (정의 전)</td><td>NameError</td><td>먼저 age = 20 작성</td></tr><tr><td>"20" + 1</td><td>TypeError</td><td>int("20") + 1</td></tr><tr><td>int("hello")</td><td>ValueError</td><td>변환 가능한 숫자 문자열 사용</td></tr><tr><td>1age = 20</td><td>SyntaxError</td><td>age1 = 20</td></tr><tr><td>print(true)</td><td>NameError (미정의 시)</td><td>print(True)</td></tr></table></div><p>오류 메시지의 마지막 줄에서 오류 종류와 설명을 먼저 확인하고, 위쪽에서 파일명과 줄 번호를 찾아 수정하세요.</p></section><section class="section-card" id="s13"><h2>13. 종합 실습</h2><h3>학생 정보 출력 프로그램</h3><p>이름, 나이, 평균 점수, 재학 여부를 각각 알맞은 자료형으로 저장하고 출력합니다.</p><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 학생의 기본 정보를 각각 알맞은 자료형으로 저장합니다.
+name = &quot;김학생&quot;
+age = 20
+average = 87.5
+is_student = True
+email = None
+# f-string으로 여러 자료형을 한 문장에 넣습니다.
+print(f&quot;이름: {name}&quot;)
+print(f&quot;나이: {age}세&quot;)
+print(f&quot;평균: {average}점&quot;)
+print(f&quot;재학 여부: {is_student}&quot;)
+print(f&quot;이메일 미등록: {email is None}&quot;)
+print(f&quot;내년 나이: {age + 1}세&quot;)</code></pre><div class="output-label">실행 결과</div><pre class="output">이름: 김학생
+나이: 20세
+평균: 87.5점
+재학 여부: True
+이메일 미등록: True
+내년 나이: 21세</pre><h3>상품 가격 계산</h3><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code># 가격이 문자열로 전달되었다고 가정합니다.
+price_text = &quot;12000&quot;
+quantity = 3
+# 계산하기 전에 문자열을 정수로 바꿉니다.
+price = int(price_text)
+total = price * quantity
+# :, 는 천 단위 쉼표를 표시합니다.
+print(f&quot;총 결제 금액: {total:,}원&quot;)</code></pre><div class="output-label">실행 결과</div><pre class="output">총 결제 금액: 36,000원</pre></section><section class="section-card" id="s14"><h2>14. 연습 문제와 정답</h2><p>먼저 직접 작성하고 정답을 펼쳐 비교해 보세요.</p><div class="item-card exercise"><h3>문제 1</h3><p>이름과 나이를 변수에 저장하고 한 문장으로 출력하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>name = &quot;김철수&quot;
+age = 21
+print(f&quot;{name}님은 {age}살입니다.&quot;)</code></pre><div class="output-label">실행 결과</div><pre class="output">김철수님은 21살입니다.</pre></details></div><div class="item-card exercise"><h3>문제 2</h3><p>정수 10과 문자열 "10"의 자료형을 각각 출력하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>print(type(10))
+print(type(&quot;10&quot;))</code></pre><div class="output-label">실행 결과</div><pre class="output">&lt;class &#x27;int&#x27;&gt;
+&lt;class &#x27;str&#x27;&gt;</pre></details></div><div class="item-card exercise"><h3>문제 3</h3><p>a = 5, b = a, a = 9 순서로 실행한 뒤 두 값을 출력하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>a = 5
+b = a
+a = 9
+print(a, b)</code></pre><div class="output-label">실행 결과</div><pre class="output">9 5</pre></details></div><div class="item-card exercise"><h3>문제 4</h3><p>문자열 "1500"을 정수로 바꾼 뒤 500을 더하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>print(int(&quot;1500&quot;) + 500)</code></pre><div class="output-label">실행 결과</div><pre class="output">2000</pre></details></div><div class="item-card exercise"><h3>문제 5</h3><p>실수 -4.8을 정수로 바꾸면 어떤 값인가요?</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>print(int(-4.8))</code></pre><div class="output-label">실행 결과</div><pre class="output">-4</pre></details></div><div class="item-card exercise"><h3>문제 6</h3><p>bool("False")의 결과를 예상하고 확인하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>print(bool(&quot;False&quot;))</code></pre><div class="output-label">실행 결과</div><pre class="output">True</pre></details></div><div class="item-card exercise"><h3>문제 7</h3><p>아직 등록되지 않은 주소를 None으로 저장하고 확인하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>address = None
+print(address is None)</code></pre><div class="output-label">실행 결과</div><pre class="output">True</pre></details></div><div class="item-card exercise"><h3>문제 8</h3><p>상품 단가 "2500", 수량 4를 이용하여 총액을 출력하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>price = int(&quot;2500&quot;)
+count = 4
+print(f&quot;총액: {price * count:,}원&quot;)</code></pre><div class="output-label">실행 결과</div><pre class="output">총액: 10,000원</pre></details></div><div class="item-card exercise"><h3>문제 9</h3><p>변수 value에 정수, 문자열을 차례로 대입하고 자료형을 확인하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>value = 10
+print(type(value))
+value = &quot;10&quot;
+print(type(value))</code></pre><div class="output-label">실행 결과</div><pre class="output">&lt;class &#x27;int&#x27;&gt;
+&lt;class &#x27;str&#x27;&gt;</pre></details></div><div class="item-card exercise"><h3>문제 10</h3><p>"Python"의 길이와 첫 글자, 마지막 글자를 출력하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>word = &quot;Python&quot;
+print(len(word))
+print(word[0], word[-1])</code></pre><div class="output-label">실행 결과</div><pre class="output">6
+P n</pre></details></div></section><section class="section-card"><h2>학습 완료 체크리스트</h2><label class="check"><input type="checkbox"> 변수와 대입의 의미를 설명할 수 있습니다.</label><label class="check"><input type="checkbox"> int, float, str, bool, None을 구분할 수 있습니다.</label><label class="check"><input type="checkbox"> type()으로 자료형을 확인할 수 있습니다.</label><label class="check"><input type="checkbox"> int(), float(), str(), bool()을 사용할 수 있습니다.</label><label class="check"><input type="checkbox"> f-string으로 값을 출력할 수 있습니다.</label><label class="check"><input type="checkbox"> Java와 파이썬의 자료형 선언 차이를 설명할 수 있습니다.</label></section><div class="memorize-box"><h2>🎯 핵심 요약</h2><p>변수는 객체에 붙이는 이름입니다.<br>자료형은 값의 종류이며 type()으로 확인합니다.<br>문자열과 숫자는 구분하고 필요할 때 형 변환합니다.<br>True, False, None은 대소문자에 주의합니다.</p><p>다음 차시: Python 03. 연산자</p></div></main><script>async function copyCode(b){const t=b.parentElement.nextElementSibling.innerText;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok){b.textContent='직접 선택해 복사하세요';return}}b.textContent='복사 완료';setTimeout(()=>b.textContent='코드 복사',1500)}</script></body></html>

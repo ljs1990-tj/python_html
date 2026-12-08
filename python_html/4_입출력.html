@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python 04. 입력과 출력</title><style>
+        :root {
+            --primary: #1e293b;
+            --secondary: #2563eb; /* Blue */
+            --accent: #e11d48; /* Rose */
+            --success: #059669; /* Emerald */
+            --warning: #d97706; /* Amber */
+            --info: #0284c7; /* Light Blue */
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            background-color: var(--bg-color);
+            color: #334155;
+            line-height: 1.7;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* 👑 헤더 스타일 */
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .header h1 { margin: 0 0 15px 0; font-size: 2.3rem; color: #f8fafc; }
+        .header p { font-size: 1.15rem; color: #bfdbfe; margin: 0; }
+
+        /* 섹션 공통 스타일 */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 15px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        /* SQL 코드 박스 */
+        .sql-box {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.05rem;
+            margin: 15px 0;
+            line-height: 1.5;
+            overflow-x: auto;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .keyword { color: #f472b6; font-weight: bold; } /* Pink */
+        .string { color: #a7f3d0; } /* Light Green */
+        .comment { color: #94a3b8; font-style: italic; }
+
+        /* 비교 테이블 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            background: white;
+            margin-top: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        th, td { border: 1px solid var(--border); padding: 15px; text-align: left; line-height: 1.6; }
+        th { background-color: #f1f5f9; color: var(--primary); text-align: center; }
+        .center { text-align: center; }
+
+        /* 2단 그리드 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .item-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--info);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .item-card h3 { margin-top: 0; color: var(--info); font-size: 1.2rem; border-bottom: 1px dashed #bae6fd; padding-bottom: 10px; }
+
+        /* 기출 함정 박스 */
+        .alert-box {
+            background: #fef2f2;
+            border-left: 5px solid var(--accent);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+        .alert-box h4 { margin: 0 0 10px 0; color: var(--accent); display: flex; align-items: center; }
+        
+        .success-box {
+            background: #f0fdf4;
+            border-left: 5px solid var(--success);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+        .success-box h4 { margin: 0 0 10px 0; color: var(--success); display: flex; align-items: center; }
+
+        .highlight { background: linear-gradient(180deg, rgba(255,255,255,0) 60%, #fef08a 40%); font-weight: bold; color: var(--primary); }
+
+        /* 1초 암기 박스 */
+        .memorize-box {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            margin-top: 40px;
+        }
+        
+        .memorize-box h2 { border: none; justify-content: center; color: #facc15; padding-bottom: 0; margin-bottom: 15px; }
+    
+*{box-sizing:border-box} a{color:var(--secondary);overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere} .steps{padding-left:25px}.steps li{padding:8px 0}.mock{border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;max-width:530px;margin:20px auto;background:#f8fafc}.mockbar{background:#1e293b;color:white;padding:10px 18px;font-size:.9rem}.mockbody{padding:24px}.checkline{background:#fef08a;padding:12px;font-weight:bold}.search{border:1px solid #94a3b8;background:white;padding:10px;border-radius:5px}.install{display:inline-block;background:#2563eb;color:white;padding:5px 20px;border-radius:4px}.flow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.flow span{background:#eff6ff;border:1px solid #bfdbfe;padding:15px;text-align:center;border-radius:8px;flex:1;min-width:110px}kbd{background:#f1f5f9;border:1px solid #cbd5e1;padding:2px 6px;border-radius:4px}summary{cursor:pointer;color:#2563eb;font-weight:bold}.checks label{display:block;padding:5px}.table-wrap{overflow-x:auto}@media(max-width:600px){body{padding:15px 10px}.section-card,.header{padding:22px}.header h1{font-size:1.65rem}.grid-2{grid-template-columns:1fr}h2{font-size:1.3rem}}@media print{body{padding:0;background:white}.section-card{box-shadow:none;margin-bottom:15px}.header,.memorize-box,.sql-box{print-color-adjust:exact;-webkit-print-color-adjust:exact}h2,h3{break-after:avoid}}
+ .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.toc a{color:#2563eb;text-decoration:none;padding:8px;background:#f1f5f9;border-radius:6px}.sql-box{white-space:pre;tab-size:4;margin-top:0}.code-label,.output-label{font-size:.85rem;font-weight:bold;color:#475569;margin-top:18px;display:flex;justify-content:space-between;align-items:center}.code-label button{border:1px solid #cbd5e1;background:white;border-radius:5px;padding:5px 10px;cursor:pointer}.output{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:15px;overflow:auto;color:#166534}.diagram{display:flex;align-items:center;justify-content:center;gap:20px;margin:25px 0}.diagram div{background:#eff6ff;border:2px solid #93c5fd;padding:18px 30px;border-radius:10px;text-align:center}.diagram strong{font-size:1.5rem}.exercise{margin:15px 0}.exercise summary{cursor:pointer;color:#2563eb;font-weight:bold}.check{display:block;padding:9px}.table-wrap{overflow:auto}h3{margin-top:28px} @media(max-width:600px){body{padding:15px 10px}.section-card,.header{padding:20px}.header h1{font-size:1.7rem}.diagram div{padding:12px}.sql-box{font-size:.9rem}} @media print{body{background:white;padding:0}.section-card{box-shadow:none}.code-label button{display:none}pre{white-space:pre-wrap!important}h2,h3{break-after:avoid}}
+.output{white-space:pre-wrap} .sql-box{overflow-wrap:normal} .item-card h3{margin-top:0}</style></head><body><div class="container"><div class="header"><h1>⌨️ Python 04. 입력과 출력 완벽 이해</h1><p>사용자와 대화하는 프로그램 만들기!<br>input(), print(), f-string부터 실생활 프로그램까지</p></div><section class="section-card"><h2>학습 목표 및 목차</h2><p>입력 → 처리 → 출력의 흐름을 익히고, 입력한 값을 계산하여 원하는 형식으로 보여줄 수 있습니다.</p><div class="toc"><a href="#s1">01. 입력과 출력이란 무엇인가요?</a><a href="#s2">02. print() 기본 사용법</a><a href="#s3">03. 여러 값을 한 번에 출력하기</a><a href="#s4">04. sep 옵션: 값 사이의 구분 문자</a><a href="#s5">05. end 옵션: 출력이 끝난 뒤 붙이는 문자</a><a href="#s6">06. 이스케이프 문자: 줄바꿈, 탭, 따옴표</a><a href="#s7">07. input() 기본 사용법</a><a href="#s8">08. input()의 반환값은 항상 문자열입니다</a><a href="#s9">09. int(), float()로 입력값 변환하기</a><a href="#s10">10. 여러 번 입력받기와 split() 기초</a><a href="#s11">11. f-string: 문자열 안에 변수 넣기</a><a href="#s12">12. 출력 형식 지정: 소수점, 쉼표, 자리 채우기</a><a href="#s13">13. Java와 Python의 입력·출력 비교</a><a href="#s14">14. 종합 실습: 쇼핑몰 영수증과 성적표</a><a href="#s15">15. 자주 발생하는 오류와 해결 방법</a><a href="#s16">16. 연습 문제 12개와 정답</a><a href="#s17">17. 학습 완료 체크리스트</a></div></section><section class="section-card" id="s1"><h2>01. 입력과 출력이란 무엇인가요?</h2><p>프로그램은 사용자에게 정보를 받고(입력), 그 정보를 이용해 계산하거나 판단한 다음(처리), 결과를 보여줍니다(출력). 계산기, 로그인 화면, 쇼핑몰 모두 이 흐름을 이용합니다.</p><div class="flow"><span>① 입력<br>키보드로 숫자 입력</span> → <span>② 처리<br>숫자 더하기</span> → <span>③ 출력<br>계산 결과 보여주기</span></div><p>이번 시간에는 VS Code에서 <code>04_io.py</code> 파일을 만들고 터미널에서 <code>python 04_io.py</code>를 실행해 보세요. 환경에 따라 <code>py 04_io.py</code> 또는 <code>python3 04_io.py</code>를 사용합니다. 예제는 각각 독립적으로 실행할 수 있습니다.</p><div class="table-wrap"><table><tr><th>구분</th><th>Python</th><th>Java</th></tr><tr><td>입력</td><td>input()</td><td>Scanner</td></tr><tr><td>출력</td><td>print()</td><td>System.out.println()</td></tr><tr><td>처리</td><td>변수와 연산자</td><td>변수와 연산자</td></tr></table></div></section><section class="section-card" id="s2"><h2>02. print() 기본 사용법</h2><p><code>print()</code>는 괄호 안의 값을 화면에 보여주는 내장 함수입니다. 함수는 특정 일을 수행하는 도구라고 생각하시면 됩니다. 괄호 안에 전달하는 값을 인수라고 부릅니다.</p><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># 따옴표 안의 글자를 화면에 출력합니다.
+print(&quot;안녕하세요!&quot;)
+# 숫자는 따옴표 없이 작성할 수 있습니다.
+print(100)
+# 괄호 안에서 먼저 계산한 뒤 결과를 출력합니다.
+print(10 + 20)
+# 변수 이름을 쓰면 변수에 담긴 값이 출력됩니다.
+name = &quot;홍길동&quot;
+print(name)
+# 따옴표를 쓰면 변수 이름 자체가 글자로 출력됩니다.
+print(&quot;name&quot;)</pre><div class="output-label">실행 결과</div><pre class="output">안녕하세요!
+100
+30
+홍길동
+name</pre><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># print()는 기본적으로 출력 후 다음 줄로 이동합니다.
+print(&quot;첫 번째 줄&quot;)
+print(&quot;두 번째 줄&quot;)
+# 아무 값도 전달하지 않으면 빈 줄을 만듭니다.
+print()
+print(&quot;네 번째 줄&quot;)</pre><div class="output-label">실행 결과</div><pre class="output">첫 번째 줄
+두 번째 줄
+
+네 번째 줄</pre></section><section class="section-card" id="s3"><h2>03. 여러 값을 한 번에 출력하기</h2><p>쉼표로 값을 구분하면 print()가 각 값을 문자열로 바꾸어 기본적으로 공백 한 칸씩 넣어 출력합니다. 숫자와 문자열을 함께 출력할 때 편리합니다.</p><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box">name = &quot;김파이썬&quot;
+age = 20
+# 쉼표로 구분한 값 사이에는 공백이 자동으로 들어갑니다.
+print(&quot;이름:&quot;, name, &quot;나이:&quot;, age)
+# +를 사용하면 문자열끼리 공백 없이 연결됩니다.
+print(&quot;이름:&quot; + name)
+# 숫자를 +로 연결하려면 문자열로 변환해야 합니다.
+print(&quot;나이:&quot; + str(age))</pre><div class="output-label">실행 결과</div><pre class="output">이름: 김파이썬 나이: 20
+이름:김파이썬
+나이:20</pre><div class="alert-box"><h4>🚨 쉼표와 +는 다릅니다</h4><p><code>print("나이: " + 20)</code>은 TypeError가 발생합니다. Java에서는 문자열 + 숫자가 자동으로 문자열 연결이 되지만, Python에서는 <code>str(20)</code> 또는 쉼표, f-string을 사용해야 합니다.</p></div></section><section class="section-card" id="s4"><h2>04. sep 옵션: 값 사이의 구분 문자</h2><p>sep는 separator(구분자)의 줄임말입니다. 여러 값을 출력할 때 값과 값 사이에 무엇을 넣을지 정합니다. 기본값은 공백 한 칸입니다.</p><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># 기본값은 공백 한 칸입니다.
+print(&quot;2026&quot;, &quot;12&quot;, &quot;04&quot;)
+# 날짜 사이에 하이픈을 넣습니다.
+print(2026, 12, 4, sep=&quot;-&quot;)
+# 값 사이에 아무 문자도 넣지 않습니다.
+print(&quot;010&quot;, &quot;1234&quot;, &quot;5678&quot;, sep=&quot;&quot;)
+# 값마다 줄을 바꿉니다.
+print(&quot;사과&quot;, &quot;바나나&quot;, &quot;딸기&quot;, sep=&quot;\n&quot;)</pre><div class="output-label">실행 결과</div><pre class="output">2026 12 04
+2026-12-4
+01012345678
+사과
+바나나
+딸기</pre><div class="success-box"><h4>💡 주의할 위치</h4><p>sep는 값 사이에만 들어갑니다. 값이 하나라면 sep가 있어도 달라지는 것이 없습니다.</p></div></section><section class="section-card" id="s5"><h2>05. end 옵션: 출력이 끝난 뒤 붙이는 문자</h2><p>기본적으로 print()는 마지막에 줄바꿈 문자 <code>\n</code>을 붙입니다. end를 바꾸면 다음 출력이 같은 줄에 이어지도록 할 수 있습니다.</p><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># 출력 뒤에 줄바꿈 대신 공백을 붙입니다.
+print(&quot;안녕&quot;, end=&quot; &quot;)
+print(&quot;파이썬&quot;)
+# 마지막에 아무 문자도 붙이지 않습니다.
+print(&quot;로딩&quot;, end=&quot;&quot;)
+print(&quot;... 완료&quot;)
+# sep는 값 사이, end는 맨 마지막에 적용됩니다.
+print(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, sep=&quot;-&quot;, end=&quot;!&quot;)
+print(&quot; 다음 출력&quot;)</pre><div class="output-label">실행 결과</div><pre class="output">안녕 파이썬
+로딩... 완료
+A-B-C! 다음 출력</pre><div class="table-wrap"><table><tr><th>옵션</th><th>기본값</th><th>역할</th></tr><tr><td>sep</td><td>공백 한 칸</td><td>값과 값 사이</td></tr><tr><td>end</td><td>\n</td><td>마지막 값 뒤</td></tr></table></div></section><section class="section-card" id="s6"><h2>06. 이스케이프 문자: 줄바꿈, 탭, 따옴표</h2><p>문자열 안에서 역슬래시(\)는 뒤의 문자와 함께 특별한 의미를 만들 수 있습니다. 화면에 직접 보이지 않는 줄바꿈이나 탭을 표현할 때 사용합니다.</p><div class="table-wrap"><table><tr><th>문법</th><th>의미</th></tr><tr><td><code>\n</code></td><td>줄바꿈</td></tr><tr><td><code>\t</code></td><td>탭</td></tr><tr><td><code>\\</code></td><td>역슬래시 하나</td></tr><tr><td><code>\"</code></td><td>큰따옴표</td></tr></table></div><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># 한 번의 print로 두 줄을 출력합니다.
+print(&quot;이름: 홍길동\n나이: 20&quot;)
+# 탭 문자를 넣습니다. 화면마다 간격이 다를 수 있습니다.
+print(&quot;이름\t점수&quot;)
+print(&quot;홍길동\t90&quot;)
+# 문자열 안에 큰따옴표를 표현합니다.
+print(&quot;그는 \&quot;안녕\&quot;이라고 말했습니다.&quot;)
+# 역슬래시 자체를 출력합니다.
+print(&quot;C:\\python\\test.py&quot;)</pre><div class="output-label">실행 결과</div><pre class="output">이름: 홍길동
+나이: 20
+이름	점수
+홍길동	90
+그는 &quot;안녕&quot;이라고 말했습니다.
+C:\python\test.py</pre></section><section class="section-card" id="s7"><h2>07. input() 기본 사용법</h2><p>input()은 사용자가 키보드로 한 줄을 입력할 때까지 기다렸다가, Enter를 누르면 입력한 내용을 문자열로 돌려줍니다. 괄호 안의 안내 문구는 입력을 받기 전에 화면에 표시됩니다.</p><div class="flow"><span>input("이름: ")</span> → <span>키보드 입력<br>홍길동 + Enter</span> → <span>name 변수<br>"홍길동" 저장</span></div><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># 사용자가 입력한 이름을 name 변수에 저장합니다.
+name = input(&quot;이름을 입력하세요: &quot;)
+# 입력이 끝난 다음에만 아래 코드가 실행됩니다.
+print(&quot;반갑습니다,&quot;, name)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>홍길동</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">이름을 입력하세요: 반갑습니다, 홍길동</pre><h3>직접 터미널에서 실행했을 때의 모습</h3><pre class="output">이름을 입력하세요: 홍길동
+반갑습니다, 홍길동</pre><p>홍길동은 프로그램이 출력한 값이 아니라 학생이 직접 입력한 내용입니다. VS Code의 터미널에 커서를 두고 입력하세요. Output 패널은 일반적으로 표준 입력을 받는 장소가 아닙니다.</p></section><section class="section-card" id="s8"><h2>08. input()의 반환값은 항상 문자열입니다</h2><p>숫자를 입력해도 input()의 정상 반환값은 str입니다. 컴퓨터는 키보드로 받은 글자가 계산에 쓰일 숫자인지, 전화번호 같은 문자열인지 자동으로 결정하지 않습니다.</p><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># 20을 입력해도 문자열 &quot;20&quot;이 저장됩니다.
+age = input(&quot;나이: &quot;)
+print(type(age))
+# 문자열끼리 +를 하면 글자가 이어집니다.
+print(age + &quot;1&quot;)
+# 문자열을 정수로 변환한 뒤에는 덧셈을 할 수 있습니다.
+print(int(age) + 1)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>20</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">나이: &lt;class &#x27;str&#x27;&gt;
+201
+21</pre><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># 두 입력값 모두 문자열입니다.
+a = input(&quot;첫 번째 숫자: &quot;)
+b = input(&quot;두 번째 숫자: &quot;)
+print(a + b) # 문자열 연결
+print(int(a) + int(b)) # 정수 덧셈</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>10 / 20</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">첫 번째 숫자: 두 번째 숫자: 1020
+30</pre><div class="alert-box"><h4>🚨 전화번호와 학번은 반드시 숫자로 바꿀 필요가 없습니다</h4><p>예를 들어 <code>int("00123")</code>은 123이 됩니다. 앞자리 0이 중요한 식별자는 문자열로 보관하세요.</p></div></section><section class="section-card" id="s9"><h2>09. int(), float()로 입력값 변환하기</h2><p>계산이 필요하다면 입력 문자열을 숫자로 바꿉니다. int()는 정수로, float()는 실수로 변환합니다. 함수가 중첩된 경우 안쪽 input()이 먼저 실행됩니다.</p><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># 1단계: 글자로 입력받습니다.
+text = input(&quot;수량: &quot;)
+# 2단계: 문자열을 정수로 바꿉니다.
+quantity = int(text)
+# 3단계: 숫자 계산을 합니다.
+print(&quot;총 금액:&quot;, quantity * 3000)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>4</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">수량: 총 금액: 12000</pre><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># input으로 입력받고 곧바로 float로 변환합니다.
+height = float(input(&quot;키(cm): &quot;))
+# cm를 m로 변환합니다.
+print(&quot;키(m):&quot;, height / 100)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>175.5</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">키(cm): 키(m): 1.755</pre><div class="table-wrap"><table><tr><th>입력 문자열</th><th>변환 코드</th><th>결과</th></tr><tr><td>"20"</td><td>int("20")</td><td>20</td></tr><tr><td>"3.5"</td><td>float("3.5")</td><td>3.5</td></tr><tr><td>"3.5"</td><td>int("3.5")</td><td>ValueError</td></tr><tr><td>" 20 "</td><td>int(" 20 ")</td><td>20</td></tr><tr><td>"abc"</td><td>float("abc")</td><td>ValueError</td></tr></table></div><div class="success-box"><h4>💡 소수점이 있는 값을 정수로 바꾸는 경우</h4><p><code>int(float("3.9"))</code>는 3입니다. 소수점 아래를 0 방향으로 버리며 반올림하지 않습니다. 입력값의 소수 부분이 중요한 경우에는 float를 유지하세요.</p></div></section><section class="section-card" id="s10"><h2>10. 여러 번 입력받기와 split() 기초</h2><p>input()을 여러 번 호출하면 한 줄씩 기다립니다. 한 줄에 여러 값을 입력하고 싶다면 split()으로 문자열을 나눌 수 있습니다. 리스트와 여러 변수에 값 넣기는 후속 차시에서 자세히 다룹니다.</p><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># 각각 한 줄씩 입력받습니다.
+name = input(&quot;이름: &quot;)
+age = int(input(&quot;나이: &quot;))
+print(name, age)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>이영희 / 21</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">이름: 나이: 이영희 21</pre><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># 공백을 기준으로 문자열을 두 부분으로 나눕니다.
+a, b = input(&quot;숫자 두 개: &quot;).split()
+# 나눈 값은 여전히 문자열이므로 각각 정수로 변환합니다.
+a = int(a)
+b = int(b)
+print(&quot;합계:&quot;, a + b)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>10 30</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">숫자 두 개: 합계: 40</pre><div class="alert-box"><h4>🚨 입력 개수가 맞아야 합니다</h4><p>위 코드는 정확히 두 값을 입력해야 합니다. 한 개나 세 개를 입력하면 ValueError가 발생합니다. 인수 없는 split()은 연속된 공백도 하나의 구분처럼 처리합니다.</p></div></section><section class="section-card" id="s11"><h2>11. f-string: 문자열 안에 변수 넣기</h2><p>문자열 앞에 f를 붙이고 중괄호 안에 변수나 계산식을 넣으면 실제 값으로 바뀝니다. 여러 정보를 문장으로 자연스럽게 출력할 때 유용합니다.</p><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box">name = &quot;홍길동&quot;
+age = 20
+# 중괄호 안의 변수 값이 문자열에 들어갑니다.
+print(f&quot;{name}님의 나이는 {age}살입니다.&quot;)
+# 중괄호 안에서 계산할 수도 있습니다.
+print(f&quot;내년에는 {age + 1}살입니다.&quot;)
+# f를 빠뜨리면 중괄호가 그대로 출력됩니다.
+print(&quot;{name}님&quot;)
+# 실제 중괄호를 출력하려면 두 번 작성합니다.
+print(f&quot;{{name}} = {name}&quot;)</pre><div class="output-label">실행 결과</div><pre class="output">홍길동님의 나이는 20살입니다.
+내년에는 21살입니다.
+{name}님
+{name} = 홍길동</pre><div class="success-box"><h4>💡 Java와 비교</h4><p>Java의 <code>System.out.printf("%s님은 %d살입니다.%n", name, age);</code>와 비슷한 목적이지만, Python은 f-string 안에 변수 이름을 바로 쓸 수 있습니다.</p></div></section><section class="section-card" id="s12"><h2>12. 출력 형식 지정: 소수점, 쉼표, 자리 채우기</h2><p>f-string에서 중괄호 안의 값 뒤에 콜론(:)을 쓰면 출력 모양을 지정할 수 있습니다. 원래 변수의 값은 변하지 않습니다.</p><div class="table-wrap"><table><tr><th>형식</th><th>의미</th><th>예시 결과</th></tr><tr><td>{값:.2f}</td><td>소수점 둘째 자리까지</td><td>3.14</td></tr><tr><td>{값:,}</td><td>천 단위 쉼표</td><td>1,250,000</td></tr><tr><td>{값:,.2f}</td><td>쉼표와 소수 두 자리</td><td>1,234.50</td></tr><tr><td>{값:03d}</td><td>정수를 최소 3자리로 표시, 0 채움</td><td>007</td></tr><tr><td>{값:.1%}</td><td>100을 곱한 뒤 % 표시</td><td>85.0%</td></tr></table></div><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box">pi = 3.141592
+price = 1250000
+number = 7
+rate = 0.85
+# 소수점 둘째 자리까지 표시합니다.
+print(f&quot;원주율: {pi:.2f}&quot;)
+# 천 단위마다 쉼표를 추가합니다.
+print(f&quot;가격: {price:,}원&quot;)
+# 번호가 최소 세 자리가 되도록 앞에 0을 채웁니다.
+print(f&quot;번호: {number:03d}&quot;)
+# 비율을 백분율로 표시합니다.
+print(f&quot;성공률: {rate:.1%}&quot;)
+# 출력 형식은 원래 값을 변경하지 않습니다.
+print(pi)</pre><div class="output-label">실행 결과</div><pre class="output">원주율: 3.14
+가격: 1,250,000원
+번호: 007
+성공률: 85.0%
+3.141592</pre><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># &lt;는 왼쪽 정렬, &gt;는 오른쪽 정렬, ^는 가운데 정렬입니다.
+# 양쪽 |는 실제 공백의 위치를 보기 위해 넣었습니다.
+print(f&quot;|{&#x27;A&#x27;:&lt;8}|&quot;)
+print(f&quot;|{123:&gt;8}|&quot;)
+print(f&quot;|{&#x27;B&#x27;:^8}|&quot;)</pre><div class="output-label">실행 결과</div><pre class="output">|A       |
+|     123|
+|   B    |</pre><div class="alert-box"><h4>🚨 표시와 계산은 다릅니다</h4><p><code>f"{pi:.2f}"</code>의 결과는 문자열입니다. 부동소수점 표현 때문에 일부 경계값의 반올림 결과가 예상과 다를 수 있습니다. 한글은 터미널 표시 폭이 달라 정렬이 어긋날 수도 있습니다.</p></div></section><section class="section-card" id="s13"><h2>13. Java와 Python의 입력·출력 비교</h2><p>Java는 Scanner 객체를 만들어 입력받는 방식이 흔합니다. Python은 별도의 import 없이 input()을 바로 호출할 수 있습니다.</p><div class="code-label">Java 비교 코드 (Main.java)</div><pre class="sql-box">import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        // 키보드 입력을 받는 도구를 만듭니다.
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;이름: &quot;);
+        String name = sc.nextLine();
+        System.out.print(&quot;나이: &quot;);
+        int age = sc.nextInt();
+        System.out.printf(&quot;%s님은 %d살입니다.%n&quot;, name, age);
+        sc.close();
+    }
+}</pre><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># Python은 별도 입력 객체 없이 입력받습니다.
+name = input(&quot;이름: &quot;)
+age = int(input(&quot;나이: &quot;))
+print(f&quot;{name}님은 {age}살입니다.&quot;)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>홍길동 / 20</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">이름: 나이: 홍길동님은 20살입니다.</pre><div class="table-wrap"><table><tr><th>Java</th><th>Python</th></tr><tr><td>System.out.println()</td><td>print()</td></tr><tr><td>System.out.print()</td><td>print(..., end="")</td></tr><tr><td>Scanner.nextLine()</td><td>input()</td></tr><tr><td>Scanner.nextInt()</td><td>int(input())</td></tr><tr><td>System.out.printf()</td><td>print(f"...")</td></tr></table></div><p>Java의 nextInt()는 토큰 단위로 숫자를 읽고 Python의 int(input())은 한 줄 전체를 받아 변환하므로 입력 동작이 완전히 같지는 않습니다.</p></section><section class="section-card" id="s14"><h2>14. 종합 실습: 쇼핑몰 영수증과 성적표</h2><h3>실습 A. 상품 구매 영수증</h3><p>상품명, 단가, 수량을 입력받아 총액을 계산한 뒤 천 단위 쉼표를 포함한 영수증을 출력합니다.</p><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># 사용자에게 상품 정보를 입력받습니다.
+name = input(&quot;상품명: &quot;)
+price = int(input(&quot;단가(원): &quot;))
+quantity = int(input(&quot;수량: &quot;))
+# 단가에 수량을 곱하여 결제 금액을 계산합니다.
+total = price * quantity
+# 문자열 반복과 f-string으로 영수증을 만듭니다.
+print(&quot;=&quot; * 30)
+print(&quot;구매 영수증&quot;)
+print(f&quot;상품명: {name}&quot;)
+print(f&quot;단가: {price:,}원&quot;)
+print(f&quot;수량: {quantity}개&quot;)
+print(f&quot;총 결제 금액: {total:,}원&quot;)
+print(&quot;=&quot; * 30)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>운동화 / 59000 / 2</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">상품명: 단가(원): 수량: ==============================
+구매 영수증
+상품명: 운동화
+단가: 59,000원
+수량: 2개
+총 결제 금액: 118,000원
+==============================</pre><h3>실습 B. 세 과목 평균 계산</h3><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># 각 과목 점수를 정수로 입력받습니다.
+korean = int(input(&quot;국어: &quot;))
+english = int(input(&quot;영어: &quot;))
+math = int(input(&quot;수학: &quot;))
+# 합계와 평균을 계산합니다.
+total = korean + english + math
+average = total / 3
+# 평균은 소수점 둘째 자리까지 표시합니다.
+print(f&quot;총점: {total}점&quot;)
+print(f&quot;평균: {average:.2f}점&quot;)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>80 / 91 / 95</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">국어: 영어: 수학: 총점: 266점
+평균: 88.67점</pre><p>현재 예제는 올바른 범위의 입력값을 가정합니다. 음수 수량이나 100점 초과 점수 검사는 다음 조건문 차시에서 다룹니다.</p></section><section class="section-card" id="s15"><h2>15. 자주 발생하는 오류와 해결 방법</h2><div class="table-wrap"><table><tr><th>증상</th><th>원인과 해결</th></tr><tr><td>TypeError: can only concatenate str ...</td><td>문자열 + 숫자 사용. str()이나 f-string으로 수정합니다.</td></tr><tr><td>ValueError: invalid literal for int()</td><td>정수로 바꿀 수 없는 글자, 빈 입력 또는 소수 문자열입니다. 정수 입력을 확인합니다.</td></tr><tr><td>NameError</td><td>변수 이름의 오타 또는 정의 전에 사용한 경우입니다.</td></tr><tr><td>입력할 수 없음</td><td>VS Code Terminal에서 실행하고 커서를 확인합니다.</td></tr><tr><td>EOFError</td><td>입력 스트림이 끝난 경우입니다. 터미널에서 정상적으로 값을 입력합니다.</td></tr><tr><td>중괄호가 그대로 출력됨</td><td>문자열 앞에 f를 붙였는지 확인합니다.</td></tr></table></div><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># strip()은 문자열 양쪽의 공백을 없앱니다.
+name = input(&quot;이름: &quot;).strip()
+print(f&quot;[{name}]&quot;)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>홍길동</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">이름: [홍길동]</pre><div class="success-box"><h4>💡 오류 처리에 대한 예고</h4><p>지금은 올바른 값을 입력하는 데 집중하세요. 잘못된 입력에도 프로그램이 종료되지 않도록 만드는 try/except는 예외 처리 차시에서 다룹니다.</p></div></section><section class="section-card" id="s16"><h2>16. 연습 문제 12개와 정답</h2><p>먼저 직접 작성하고 실행한 뒤 정답을 펼쳐 비교하세요. 같은 결과를 만드는 다른 코드도 정답이 될 수 있습니다.</p><div class="item-card exercise"><h3>문제 01</h3><p>이름을 입력받아 &quot;안녕하세요, 홍길동님!&quot; 형태로 출력하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box">name = input(&quot;이름: &quot;)
+# 이름을 인사말 안에 넣습니다.
+print(f&quot;안녕하세요, {name}님!&quot;)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>홍길동</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">이름: 안녕하세요, 홍길동님!</pre></details></div><div class="item-card exercise"><h3>문제 02</h3><p>두 정수를 입력받아 합과 차를 출력하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box">a = int(input(&quot;첫 숫자: &quot;))
+b = int(input(&quot;둘째 숫자: &quot;))
+# 정수로 변환했으므로 덧셈과 뺄셈이 가능합니다.
+print(&quot;합:&quot;, a+b)
+print(&quot;차:&quot;, a-b)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>15 / 7</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">첫 숫자: 둘째 숫자: 합: 22
+차: 8</pre></details></div><div class="item-card exercise"><h3>문제 03</h3><p>sep를 사용하여 2026/12/04를 출력하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># 문자열로 작성해 앞자리 0을 유지합니다.
+print(&quot;2026&quot;, &quot;12&quot;, &quot;04&quot;, sep=&quot;/&quot;)</pre><div class="output-label">실행 결과</div><pre class="output">2026/12/04</pre></details></div><div class="item-card exercise"><h3>문제 04</h3><p>print 두 번을 사용하여 한 줄에 Hello Python을 출력하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"># 첫 출력 뒤에 줄바꿈 대신 공백을 넣습니다.
+print(&quot;Hello&quot;, end=&quot; &quot;)
+print(&quot;Python&quot;)</pre><div class="output-label">실행 결과</div><pre class="output">Hello Python</pre></details></div><div class="item-card exercise"><h3>문제 05</h3><p>반지름을 실수로 입력받아 원의 넓이를 소수점 둘째 자리까지 출력하세요. (원주율 3.14159)</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box">radius = float(input(&quot;반지름: &quot;))
+# 원의 넓이는 원주율 × 반지름의 제곱입니다.
+area = 3.14159 * radius ** 2
+print(f&quot;넓이: {area:.2f}&quot;)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>2.5</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">반지름: 넓이: 19.63</pre></details></div><div class="item-card exercise"><h3>문제 06</h3><p>초 단위 시간을 입력받아 분과 초로 출력하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box">seconds = int(input(&quot;초: &quot;))
+# 몫은 분, 나머지는 초입니다.
+print(f&quot;{seconds // 60}분 {seconds % 60}초&quot;)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>135</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">초: 2분 15초</pre></details></div><div class="item-card exercise"><h3>문제 07</h3><p>상품 단가와 수량을 입력받아 천 단위 쉼표와 함께 결제 금액을 표시하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box">price = int(input(&quot;단가: &quot;))
+count = int(input(&quot;수량: &quot;))
+# 계산 결과에 쉼표 형식을 적용합니다.
+print(f&quot;결제 금액: {price * count:,}원&quot;)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>12000 / 3</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">단가: 수량: 결제 금액: 36,000원</pre></details></div><div class="item-card exercise"><h3>문제 08</h3><p>한 줄에 두 정수를 공백으로 입력받아 곱을 출력하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box">a, b = input(&quot;두 숫자: &quot;).split()
+# 분리한 문자열을 각각 정수로 바꿉니다.
+print(int(a) * int(b))</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>7 8</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">두 숫자: 56</pre></details></div><div class="item-card exercise"><h3>문제 09</h3><p>성공 횟수와 전체 횟수를 입력받아 성공률을 소수점 한 자리의 백분율로 출력하세요. 전체 횟수는 양수라고 가정합니다.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box">success = int(input(&quot;성공: &quot;))
+total = int(input(&quot;전체: &quot;))
+# 성공 비율을 백분율 형식으로 보여줍니다.
+print(f&quot;성공률: {success / total:.1%}&quot;)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>17 / 20</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">성공: 전체: 성공률: 85.0%</pre></details></div><div class="item-card exercise"><h3>문제 10</h3><p>전화번호 뒷자리 4자리를 입력받아 앞자리 0을 유지해 출력하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box">number = input(&quot;전화번호 뒷자리: &quot;)
+# 계산할 값이 아니므로 문자열 그대로 사용합니다.
+print(f&quot;뒷자리: {number}&quot;)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>0042</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">전화번호 뒷자리: 뒷자리: 0042</pre></details></div><div class="item-card exercise"><h3>문제 11</h3><p>가로와 세로를 실수로 입력받아 사각형의 넓이와 둘레를 소수점 한 자리로 출력하세요.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box">width = float(input(&quot;가로: &quot;))
+height = float(input(&quot;세로: &quot;))
+# 넓이와 둘레를 각각 계산합니다.
+print(f&quot;넓이: {width * height:.1f}&quot;)
+print(f&quot;둘레: {2 * (width + height):.1f}&quot;)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>3.5 / 4</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">가로: 세로: 넓이: 14.0
+둘레: 15.0</pre></details></div><div class="item-card exercise"><h3>문제 12</h3><p>세 사람의 식사 비용이 54000원이고 추가 메뉴가 7500원일 때 1인당 비용을 입력받은 인원수 기준으로 출력하세요. 인원수는 양수라고 가정합니다.</p><details><summary>정답 및 실행 결과 보기</summary><div class="code-label">Python 코드 <button onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box">people = int(input(&quot;인원수: &quot;))
+# 전체 금액을 인원수로 나눕니다.
+print(f&quot;1인당: {(54000 + 7500) / people:,.0f}원&quot;)</pre><p>실습 입력값 (한 줄씩 입력하고 Enter를 누르세요): <code>3</code></p><div class="output-label">실행 결과 (자동 입력으로 검증한 출력이며, 직접 입력한 글자는 생략되어 있습니다)</div><pre class="output">인원수: 1인당: 20,500원</pre></details></div></section><section class="section-card" id="s17"><h2>17. 학습 완료 체크리스트</h2><div class="checks"><label><input type="checkbox"> print()로 변수와 계산 결과를 출력할 수 있습니다.</label><label><input type="checkbox"> sep와 end의 차이를 설명할 수 있습니다.</label><label><input type="checkbox"> input()으로 입력받은 값은 문자열임을 알고 있습니다.</label><label><input type="checkbox"> int()와 float()를 사용해 입력값을 변환할 수 있습니다.</label><label><input type="checkbox"> f-string으로 문장과 계산 결과를 출력할 수 있습니다.</label><label><input type="checkbox"> 소수점과 천 단위 쉼표를 지정할 수 있습니다.</label><label><input type="checkbox"> 한 줄 입력과 여러 줄 입력의 차이를 알고 있습니다.</label><label><input type="checkbox"> 영수증 프로그램을 혼자 작성할 수 있습니다.</label></div><p>체크 상태는 현재 페이지에서만 유지됩니다.</p><p>공식 참고 자료: <a href="https://docs.python.org/3/library/functions.html#input">Python 내장 함수 input</a>, <a href="https://docs.python.org/3/library/functions.html#print">print</a>, <a href="https://docs.python.org/3/tutorial/inputoutput.html">입력과 출력 튜토리얼</a></p></section><div class="memorize-box"><h2>🎯 핵심 요약</h2><p>input()은 문자열을 반환합니다.<br>계산하려면 int() 또는 float()를 사용합니다.<br>sep는 값 사이, end는 출력 마지막을 정합니다.<br>f-string은 변수와 출력 형식을 한 문장에 담습니다.</p><p>다음 차시: 조건문 (if, elif, else)</p></div></div><script>async function copyCode(b){const t=b.parentElement.nextElementSibling.innerText;try{await navigator.clipboard.writeText(t);b.textContent="복사 완료"}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();b.textContent=ok?"복사 완료":"직접 복사해 주세요"}setTimeout(()=>b.textContent="코드 복사",1500)}</script></body></html>
