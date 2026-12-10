@@ -324,29 +324,11 @@ print(required.isdisjoint({&quot;admin&quot;})) # 공통 원소가 없는지
 # 리스트의 중복을 제거합니다.
 values = [3, 1, 3, 2, 1]
 print(sorted(set(values))) # 정렬된 중복 없는 리스트
-# 처음 등장한 순서를 유지하려면 dict.fromkeys를 사용합니다.
-print(list(dict.fromkeys(values)))</code></pre><div class="output-label">실행 결과</div><pre class="output">True
+</code></pre><div class="output-label">실행 결과</div><pre class="output">True
 True
 True
 [1, 2, 3]
-[3, 1, 2]</pre></section><section class="section-card" id="s16"><h2>16. 자료형 변환과 컴프리헨션 (심화)</h2><p>list(), tuple(), set()은 반복 가능한 데이터를 다른 형태로 바꿀 수 있습니다. dict()는 키와 값의 쌍을 받아 딕셔너리를 만듭니다. 컴프리헨션은 반복하며 새 자료형을 만드는 짧은 표현입니다. 처음에는 일반 for문으로 작성해도 충분합니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>numbers = [1, 2, 2, 3]
-print(tuple(numbers))
-print(sorted(set(numbers)))
-print(dict([(&quot;name&quot;, &quot;민수&quot;), (&quot;age&quot;, 20)]))
-# 숫자를 키로, 제곱을 값으로 저장합니다.
-squares = {}
-for n in range(1, 4):
-    squares[n] = n ** 2
-print(squares)
-# 같은 작업을 딕셔너리 컴프리헨션으로 표현합니다.
-print({n: n ** 2 for n in range(1, 4)})
-# 집합 컴프리헨션은 중복을 자동 제거합니다.
-print(sorted({n % 2 for n in numbers}))</code></pre><div class="output-label">실행 결과</div><pre class="output">(1, 2, 2, 3)
-[1, 2, 3]
-{&#x27;name&#x27;: &#x27;민수&#x27;, &#x27;age&#x27;: 20}
-{1: 1, 2: 4, 3: 9}
-{1: 1, 2: 4, 3: 9}
-[0, 1]</pre></section><section class="section-card" id="s17"><h2>17. Java와 Python 비교</h2><p>Python의 dict는 Java의 Map 계열, set은 Set 계열에 대응합니다. Python dict는 삽입 순서를 유지하지만 Java HashMap은 순서를 보장하지 않습니다. 순서가 필요한 Java Map은 LinkedHashMap을 고려할 수 있습니다. 튜플에 정확히 대응하는 Java 기본 자료형은 없으며 고정 데이터 묶음에는 record 등을 활용할 수 있습니다.</p><div style="overflow-x:auto"><table><tr><th>동작</th><th>Java</th><th>Python</th></tr><tr><td>맵 생성</td><td>Map&lt;String, Integer&gt; m = new HashMap&lt;&gt;();</td><td>m = {}</td></tr><tr><td>추가/수정</td><td>m.put("age", 20);</td><td>m["age"] = 20</td></tr><tr><td>조회</td><td>m.get("age")</td><td>m.get("age")</td></tr><tr><td>기본값</td><td>m.getOrDefault("age", 0)</td><td>m.get("age", 0)</td></tr><tr><td>키 검사</td><td>m.containsKey("age")</td><td>"age" in m</td></tr><tr><td>쌍 반복</td><td>m.entrySet()</td><td>m.items()</td></tr><tr><td>집합 생성</td><td>Set&lt;Integer&gt; s = new HashSet&lt;&gt;();</td><td>s = set()</td></tr><tr><td>추가</td><td>s.add(10)</td><td>s.add(10)</td></tr><tr><td>포함</td><td>s.contains(10)</td><td>10 in s</td></tr><tr><td>개수</td><td>s.size()</td><td>len(s)</td></tr></table></div><div class="alert-box"><h4>주의사항</h4><p>Java Map.get()은 키가 없으면 일반적으로 null을 반환합니다. Python의 대괄호 조회는 KeyError를 발생시킵니다. Java HashSet.remove()는 없는 값이면 false를 반환하지만 Python set.remove()는 오류가 발생합니다.</p></div></section><section class="section-card" id="s18"><h2>18. 종합 실습 1: 상품 재고 및 주문 관리</h2><p>상품명을 키, 재고 수량을 값으로 저장합니다. 주문을 처리할 때 상품 존재 여부와 재고를 먼저 확인한 뒤 재고를 차감합니다. 아래 주문은 실습용 고정 데이터이며 수량은 양의 정수라고 가정합니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>stock = {&quot;사과&quot;: 5, &quot;바나나&quot;: 3}
+[3, 1, 2]</pre></section><section class="section-card" id="s17"><h2>17. Java와 Python 비교</h2><p>Python의 dict는 Java의 Map 계열, set은 Set 계열에 대응합니다. Python dict는 삽입 순서를 유지하지만 Java HashMap은 순서를 보장하지 않습니다. 순서가 필요한 Java Map은 LinkedHashMap을 고려할 수 있습니다. 튜플에 정확히 대응하는 Java 기본 자료형은 없으며 고정 데이터 묶음에는 record 등을 활용할 수 있습니다.</p><div style="overflow-x:auto"><table><tr><th>동작</th><th>Java</th><th>Python</th></tr><tr><td>맵 생성</td><td>Map&lt;String, Integer&gt; m = new HashMap&lt;&gt;();</td><td>m = {}</td></tr><tr><td>추가/수정</td><td>m.put("age", 20);</td><td>m["age"] = 20</td></tr><tr><td>조회</td><td>m.get("age")</td><td>m.get("age")</td></tr><tr><td>기본값</td><td>m.getOrDefault("age", 0)</td><td>m.get("age", 0)</td></tr><tr><td>키 검사</td><td>m.containsKey("age")</td><td>"age" in m</td></tr><tr><td>쌍 반복</td><td>m.entrySet()</td><td>m.items()</td></tr><tr><td>집합 생성</td><td>Set&lt;Integer&gt; s = new HashSet&lt;&gt;();</td><td>s = set()</td></tr><tr><td>추가</td><td>s.add(10)</td><td>s.add(10)</td></tr><tr><td>포함</td><td>s.contains(10)</td><td>10 in s</td></tr><tr><td>개수</td><td>s.size()</td><td>len(s)</td></tr></table></div><div class="alert-box"><h4>주의사항</h4><p>Java Map.get()은 키가 없으면 일반적으로 null을 반환합니다. Python의 대괄호 조회는 KeyError를 발생시킵니다. Java HashSet.remove()는 없는 값이면 false를 반환하지만 Python set.remove()는 오류가 발생합니다.</p></div></section><section class="section-card" id="s18"><h2>18. 종합 실습 1: 상품 재고 및 주문 관리</h2><p>상품명을 키, 재고 수량을 값으로 저장합니다. 주문을 처리할 때 상품 존재 여부와 재고를 먼저 확인한 뒤 재고를 차감합니다. 아래 주문은 실습용 고정 데이터이며 수량은 양의 정수라고 가정합니다.</p><div class="code-label">Python 예제 <button type="button" onclick="copyCode(this)">코드 복사</button></div><pre class="sql-box"><code>stock = {&quot;사과&quot;: 5, &quot;바나나&quot;: 3}
 orders = [(&quot;사과&quot;, 2), (&quot;포도&quot;, 1), (&quot;바나나&quot;, 5)]
 for name, quantity in orders:
     # 상품이 없으면 재고를 조회하지 않고 다음 주문으로 이동합니다.
